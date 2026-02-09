@@ -1,11 +1,14 @@
 package com.salesmanager.shop.model.system;
 
+import java.io.Serial;
+
 public class IntegrationModuleSummaryEntity extends IntegrationModuleEntity {
-	
+
 
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private boolean configured;
 	private String image;

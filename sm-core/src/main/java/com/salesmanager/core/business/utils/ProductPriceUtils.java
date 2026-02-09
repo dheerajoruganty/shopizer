@@ -583,7 +583,7 @@ public class ProductPriceUtils {
 		
 		double arith = finalPrice.getProductPrice().getProductPriceSpecialAmount().doubleValue() / finalPrice.getProductPrice().getProductPriceAmount().doubleValue();
 		double fsdiscount = 100 - (arith * 100);
-		Float percentagediscount = new Float(fsdiscount);
+		Float percentagediscount = Float.valueOf((float)fsdiscount);
 		int percent = percentagediscount.intValue();
 		finalPrice.setDiscountPercent(percent);
 		

@@ -1,8 +1,10 @@
 package com.salesmanager.shop.tags;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.jsp.JspException;
+import java.io.Serial;
+
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.jsp.JspException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,12 +16,12 @@ import com.salesmanager.core.business.utils.CoreConfiguration;
 
 
 public class ConfigurationTag extends RequestContextAwareTag {
-	
-	
+
 
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private static final Logger LOGGER = LoggerFactory.getLogger(ConfigurationTag.class);
 

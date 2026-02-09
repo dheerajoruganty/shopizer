@@ -29,10 +29,10 @@ import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 
 import javax.imageio.ImageIO;
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.awt.image.BufferedImage;
 import java.util.*;
 
@@ -54,7 +54,7 @@ public class ManufacturerController {
 	private static final Logger LOGGER = LoggerFactory.getLogger(CustomerController.class);
 	
 	@PreAuthorize("hasRole('PRODUCTS')")
-	@RequestMapping(value="/admin/catalogue/manufacturer/list.html", method=RequestMethod.GET)
+	@GetMapping("/admin/catalogue/manufacturer/list.html")
 	public String getManufacturers(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 	
 		this.setMenu(model, request);
@@ -64,14 +64,14 @@ public class ManufacturerController {
 	
 	
 	@PreAuthorize("hasRole('PRODUCTS')")
-	@RequestMapping(value="/admin/catalogue/manufacturer/create.html", method=RequestMethod.GET)
+	@GetMapping("/admin/catalogue/manufacturer/create.html")
 	public String createManufacturer(  Model model,  HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		return displayManufacturer(null,model,request,response);		
 	}
 	
 	@PreAuthorize("hasRole('PRODUCTS')")
-	@RequestMapping(value="/admin/catalogue/manufacturer/edit.html", method=RequestMethod.GET)
+	@GetMapping("/admin/catalogue/manufacturer/edit.html")
 	public String editManufacturer(@RequestParam("id") long manufacturerId, Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 
 		return displayManufacturer(manufacturerId,model,request,response);
@@ -158,7 +158,7 @@ public class ManufacturerController {
 	}
 		
 	@PreAuthorize("hasRole('PRODUCTS')")  
-	@RequestMapping(value="/admin/catalogue/manufacturer/save.html", method=RequestMethod.POST)
+	@PostMapping("/admin/catalogue/manufacturer/save.html")
 	public String saveManufacturer( @Valid @ModelAttribute("manufacturer") com.salesmanager.shop.admin.model.catalog.Manufacturer manufacturer, BindingResult result, Model model,  HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 
 		this.setMenu(model, request);
@@ -322,7 +322,7 @@ public class ManufacturerController {
 	
 	@SuppressWarnings("unchecked")
 	@PreAuthorize("hasRole('PRODUCTS')")
-	@RequestMapping(value="/admin/catalogue/manufacturer/paging.html", method=RequestMethod.POST)
+	@PostMapping("/admin/catalogue/manufacturer/paging.html")
 	public @ResponseBody ResponseEntity<String> pageManufacturers(HttpServletRequest request, HttpServletResponse response) {
 		
 		AjaxResponse resp = new AjaxResponse();
@@ -361,13 +361,13 @@ public class ManufacturerController {
 		
 		String returnString = resp.toJSONString();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<String>(returnString,httpHeaders,HttpStatus.OK);
 		
 	}
 	
 	@PreAuthorize("hasRole('PRODUCTS')")
-	@RequestMapping(value="/admin/catalogue/manufacturer/remove.html", method=RequestMethod.POST)
+	@PostMapping("/admin/catalogue/manufacturer/remove.html")
 	public @ResponseBody ResponseEntity<String> deleteManufacturer(HttpServletRequest request, HttpServletResponse response, Locale locale) {
 		Long sid =  Long.valueOf(request.getParameter("id") );
 	
@@ -375,7 +375,7 @@ public class ManufacturerController {
 		AjaxResponse resp = new AjaxResponse();
 		MerchantStore store = (MerchantStore)request.getAttribute(Constants.ADMIN_STORE);
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		
 		try{
 			Manufacturer delManufacturer = manufacturerService.getById( sid  );				
@@ -413,14 +413,14 @@ public class ManufacturerController {
 	
 	
 	@PreAuthorize("hasRole('PRODUCTS')")
-	@RequestMapping(value="/admin/manufacturer/checkCode.html", method=RequestMethod.POST)
+	@PostMapping("/admin/manufacturer/checkCode.html")
 	public @ResponseBody ResponseEntity<String> checkCode(HttpServletRequest request, HttpServletResponse response, Locale locale) {
 		String code = request.getParameter("code");
 		String id = request.getParameter("id");
 
 
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		MerchantStore store = (MerchantStore)request.getAttribute(Constants.ADMIN_STORE);
 		
 		

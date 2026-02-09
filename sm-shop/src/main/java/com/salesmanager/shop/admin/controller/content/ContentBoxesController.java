@@ -16,15 +16,15 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.util.*;
 
 @Controller
@@ -53,7 +53,7 @@ public class ContentBoxesController {
 	
 	
 	@PreAuthorize("hasRole('CONTENT')")
-	@RequestMapping(value="/admin/content/boxes/list.html", method=RequestMethod.GET)
+	@GetMapping("/admin/content/boxes/list.html")
 	public String listContentBoxes(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		setMenu(model,request);
@@ -65,7 +65,7 @@ public class ContentBoxesController {
 	}
 	
 	@PreAuthorize("hasRole('CONTENT')")
-	@RequestMapping(value="/admin/content/boxes/create.html", method=RequestMethod.GET)
+	@GetMapping("/admin/content/boxes/create.html")
 	public String createBox(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		model.addAttribute("boxes", true);
 		setMenu(model,request);
@@ -100,7 +100,7 @@ public class ContentBoxesController {
 	}
 	
 	@PreAuthorize("hasRole('CONTENT')")
-	@RequestMapping(value="/admin/content/boxes/details.html", method=RequestMethod.GET)
+	@GetMapping("/admin/content/boxes/details.html")
 	public String getContentDetails(@RequestParam("id") Long id, Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		model.addAttribute("boxes", true);
 		setMenu(model,request);
@@ -154,7 +154,7 @@ public class ContentBoxesController {
 	
 	
 	@PreAuthorize("hasRole('CONTENT')")
-	@RequestMapping(value="/admin/content/boxes/save.html", method=RequestMethod.POST)
+	@PostMapping("/admin/content/boxes/save.html")
 	public String saveContent(@Valid @ModelAttribute Content content, BindingResult result, Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		model.addAttribute("boxes", true);
 		setMenu(model,request);

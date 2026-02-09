@@ -1,8 +1,12 @@
 package com.salesmanager.shop.store.api.v1.search;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import io.swagger.v3.oas.annotations.Hidden;
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,12 +20,7 @@ import com.salesmanager.shop.model.catalog.SearchProductRequest;
 import com.salesmanager.shop.model.entity.ValueList;
 import com.salesmanager.shop.store.controller.search.facade.SearchFacade;
 
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.SwaggerDefinition;
 import io.swagger.annotations.Tag;
-import springfox.documentation.annotations.ApiIgnore;
 
 /**
  * Api for searching shopizer catalog based on search term when filtering products based on product
@@ -31,10 +30,12 @@ import springfox.documentation.annotations.ApiIgnore;
  */
 @RestController
 @RequestMapping("/api/v1")
-@Api(tags = {"Search products and search word/sentence completion functionality (Search Api)"})
-@SwaggerDefinition(tags = {
-    @Tag(name = "Search products resource", description = "Search products and search term completion functionality")
-})
+@OpenAPIDefinition(
+		tags = {
+				@Tag(name = "Search products resource", description = "Search products and search term completion functionality")
+		}
+)
+@io.swagger.v3.oas.annotations.tags.Tag(name = "Search products and search word/sentence completion functionality (Search Api)")
 public class SearchApi {
 
   @Inject private SearchFacade searchFacade;
@@ -44,27 +45,27 @@ public class SearchApi {
    * Search products from underlying elastic search
    */
   @PostMapping("/search")
-  @ApiImplicitParams({
-    @ApiImplicitParam(name = "store", dataType = "String", defaultValue = "DEFAULT"),
-    @ApiImplicitParam(name = "lang", dataType = "String", defaultValue = "en")
+  @Parameters({
+		  @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+		  @Parameter(name = "lang", schema = @Schema(defaultValue = "en"))
   })
   public @ResponseBody SearchProductList search(
       @RequestBody SearchProductRequest searchRequest,
-      @ApiIgnore MerchantStore merchantStore,
-      @ApiIgnore Language language,
+      @Hidden MerchantStore merchantStore,
+      @Hidden Language language,
       HttpServletRequest request) {
     return searchFacade.search(merchantStore, language, searchRequest);
   }
 
   @PostMapping("/search/autocomplete")
-  @ApiImplicitParams({
-    @ApiImplicitParam(name = "store", dataType = "String", defaultValue = "DEFAULT"),
-    @ApiImplicitParam(name = "lang", dataType = "String", defaultValue = "en")
+  @Parameters({
+		  @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+		  @Parameter(name = "lang", schema = @Schema(defaultValue = "en"))
   })
   public @ResponseBody ValueList autocomplete(
       @RequestBody SearchProductRequest searchRequest,
-      @ApiIgnore MerchantStore merchantStore,
-      @ApiIgnore Language language,
+      @Hidden MerchantStore merchantStore,
+      @Hidden Language language,
       HttpServletRequest request) {
     return searchFacade.autocompleteRequest(searchRequest.getQuery(), merchantStore, language);
   }

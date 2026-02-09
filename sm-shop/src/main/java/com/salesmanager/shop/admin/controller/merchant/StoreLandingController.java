@@ -17,14 +17,14 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PostMapping;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -43,7 +43,7 @@ public class StoreLandingController {
 	ContentService contentService;
 	
 	@PreAuthorize("hasRole('STORE')")
-	@RequestMapping(value="/admin/store/storeLanding.html", method=RequestMethod.GET)
+	@GetMapping("/admin/store/storeLanding.html")
 	public String displayStoreLanding(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		setMenu(model,request);
@@ -96,7 +96,7 @@ public class StoreLandingController {
 	}
 	
 	@PreAuthorize("hasRole('STORE')")
-	@RequestMapping(value="/admin/store/saveLanding.html", method=RequestMethod.POST)
+	@PostMapping("/admin/store/saveLanding.html")
 	public String saveStoreLanding(@Valid @ModelAttribute("storeLanding") StoreLanding storeLanding, BindingResult result, Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		setMenu(model,request);

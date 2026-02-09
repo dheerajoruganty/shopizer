@@ -13,7 +13,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -87,7 +87,7 @@ public class ProductAvailabilityServiceImpl extends
   @Override
   public Optional<ProductAvailability> getById(Long availabilityId, MerchantStore store) {
     Validate.notNull(store, "Merchant must not be null");
-    return Optional.ofNullable(productAvailabilityRepository.getById(availabilityId));
+    return Optional.ofNullable(productAvailabilityRepository.getReferenceById(availabilityId));
   }
 
 

@@ -4,10 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -16,10 +16,12 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -119,7 +121,7 @@ public class ShopProductRESTController {
 	/**
 	 * Create new product for a given MerchantStore
 	 */
-	@RequestMapping( value="/private/{store}/product", method=RequestMethod.POST)
+	@PostMapping("/private/{store}/product")
 	@ResponseStatus(HttpStatus.CREATED)
 	@ResponseBody
 	public PersistableProduct createProduct(@PathVariable final String store, @Valid @RequestBody PersistableProduct product, HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -161,7 +163,7 @@ public class ShopProductRESTController {
 	}
 	
 
-	@RequestMapping( value="/private/{store}/product/{id}", method=RequestMethod.DELETE)
+	@DeleteMapping("/private/{store}/product/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void deleteProduct(@PathVariable final String store, @PathVariable Long id, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		Product product = productService.getById(id);
@@ -181,7 +183,7 @@ public class ShopProductRESTController {
 	 * @return
 	 * @throws Exception
 	 */
-	@RequestMapping( value="/private/{store}/manufacturer", method=RequestMethod.POST)
+	@PostMapping("/private/{store}/manufacturer")
 	@ResponseStatus(HttpStatus.CREATED)
 	@ResponseBody
 	public PersistableManufacturer createManufacturer(@PathVariable final String store, @Valid @RequestBody PersistableManufacturer manufacturer, HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -232,7 +234,7 @@ public class ShopProductRESTController {
 	}
 	
 	
-	@RequestMapping( value="/private/{store}/product/optionValue", method=RequestMethod.POST)
+	@PostMapping("/private/{store}/product/optionValue")
 	@ResponseStatus(HttpStatus.CREATED)
 	@ResponseBody
 	public PersistableProductOptionValue createProductOptionValue(@PathVariable final String store, @Valid @RequestBody PersistableProductOptionValue optionValue, HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -282,7 +284,7 @@ public class ShopProductRESTController {
 	}
 	
 	
-	@RequestMapping( value="/private/{store}/product/option", method=RequestMethod.POST)
+	@PostMapping("/private/{store}/product/option")
 	@ResponseStatus(HttpStatus.CREATED)
 	@ResponseBody
 	public PersistableProductOption createProductOption(@PathVariable final String store, @Valid @RequestBody PersistableProductOption option, HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -331,7 +333,7 @@ public class ShopProductRESTController {
 	}
 	
 	
-	@RequestMapping( value="/private/{store}/product/review", method=RequestMethod.POST)
+	@PostMapping("/private/{store}/product/review")
 	@ResponseStatus(HttpStatus.CREATED)
 	@ResponseBody
 	public PersistableProductReview createProductReview(@PathVariable final String store, @Valid @RequestBody PersistableProductReview review, HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -676,7 +678,7 @@ public class ShopProductRESTController {
 	}
 	
 	
-	@RequestMapping(value = "/public/{store}/product/{id}", method=RequestMethod.GET)
+	@GetMapping("/public/{store}/product/{id}")
 	@ResponseBody
 	public ReadableProduct getProduct(@PathVariable String store, @PathVariable final Long id, @RequestParam String lang, HttpServletRequest request, HttpServletResponse response) throws Exception {
 
@@ -725,7 +727,7 @@ public class ShopProductRESTController {
 	 * Update the price of an item
 	 * ?lang=en|fr otherwise default store language
 	 */
-	@RequestMapping( value="/private/{store}/product/price/{sku}", method=RequestMethod.POST)
+	@PostMapping("/private/{store}/product/price/{sku}")
 	@ResponseStatus(HttpStatus.CREATED)
 	@ResponseBody
 	public ReadableProduct updateProductPrice(@PathVariable final String store, @Valid @RequestBody ProductPriceEntity price, @PathVariable final String sku, HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -792,7 +794,7 @@ public class ShopProductRESTController {
 	 * Update the quantity of an item
 	 * ?lang=en|fr otherwise default store language
 	 */
-	@RequestMapping( value="/private/{store}/product/quantity/{sku}/{qty}", method=RequestMethod.POST)
+	@PostMapping("/private/{store}/product/quantity/{sku}/{qty}")
 	@ResponseStatus(HttpStatus.CREATED)
 	@ResponseBody
 	public ReadableProduct updateProductQuantity(@PathVariable final String store, @PathVariable final String sku, @PathVariable final int qty, HttpServletRequest request, HttpServletResponse response) throws Exception {

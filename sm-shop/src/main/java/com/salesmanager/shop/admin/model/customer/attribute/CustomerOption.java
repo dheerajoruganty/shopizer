@@ -1,17 +1,18 @@
 package com.salesmanager.shop.admin.model.customer.attribute;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 
 import com.salesmanager.shop.model.entity.ShopEntity;
 
 
-
 public class CustomerOption extends ShopEntity implements Serializable {
-	
+
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private String type;
 	private String name;

@@ -1,16 +1,18 @@
 package com.salesmanager.shop.model.catalog.product.inventory;
 
+import java.io.Serial;
 import java.util.List;
 import com.salesmanager.shop.model.catalog.product.PersistableProductPrice;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 public class PersistableInventory extends InventoryEntity {
 
-  /**
-   * 
-   */
-  private static final long serialVersionUID = 1L;
+	/**
+	 
+	*/
+	@Serial
+	private static final long serialVersionUID = 1L;
   private String store;
   @NotNull
   private Long productId;

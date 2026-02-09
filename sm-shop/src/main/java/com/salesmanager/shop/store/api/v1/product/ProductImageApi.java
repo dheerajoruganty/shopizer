@@ -3,18 +3,23 @@ package com.salesmanager.shop.store.api.v1.product;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import io.swagger.v3.oas.annotations.Hidden;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.collections4.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.multipart.MultipartFile;
@@ -27,9 +32,6 @@ import com.salesmanager.core.model.reference.language.Language;
 import com.salesmanager.shop.store.api.exception.ResourceNotFoundException;
 import com.salesmanager.shop.store.api.exception.ServiceRuntimeException;
 import com.salesmanager.shop.store.api.exception.UnauthorizedException;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import springfox.documentation.annotations.ApiIgnore;
 
 @Controller
 @RequestMapping("/api/v1")
@@ -52,19 +54,18 @@ public class ProductImageApi {
    * @throws Exception
    */
   @ResponseStatus(HttpStatus.CREATED)
-  @RequestMapping(
+  @PostMapping(
       value = {"/private/products/{id}/images", "/auth/products/{id}/images"},
-      consumes = {MediaType.MULTIPART_FORM_DATA_VALUE},
-      method = RequestMethod.POST)
-  @ApiImplicitParams({
-    @ApiImplicitParam(name = "store", dataType = "String", defaultValue = "DEFAULT"),
-    @ApiImplicitParam(name = "lang", dataType = "String", defaultValue = "en")
+      consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
+  @Parameters({
+		  @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+		  @Parameter(name = "lang", schema = @Schema(defaultValue = "en"))
   })
   public void uploadImages(
       @PathVariable Long id,
       @RequestParam(value="file",required = true) MultipartFile[] files,
-      @ApiIgnore MerchantStore merchantStore,
-      @ApiIgnore Language language) {
+      @Hidden MerchantStore merchantStore,
+      @Hidden Language language) {
 
     try {
 
@@ -121,9 +122,7 @@ public class ProductImageApi {
 
 
   @ResponseStatus(HttpStatus.OK)
-  @RequestMapping(
-      value = {"/private/products/images/{id}", "/auth/products/images/{id}"},
-      method = RequestMethod.DELETE)
+  @DeleteMapping({"/private/products/images/{id}", "/auth/products/images/{id}"})
   public void deleteImage(
       @PathVariable Long id, HttpServletRequest request, HttpServletResponse response)
       throws Exception {

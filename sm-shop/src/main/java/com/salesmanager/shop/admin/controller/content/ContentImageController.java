@@ -22,16 +22,16 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.io.ByteArrayInputStream;
 import java.util.*;
 
@@ -64,7 +64,7 @@ public class ContentImageController {
 	 * @throws Exception
 	 */
 	@PreAuthorize("hasRole('CONTENT')")
-	@RequestMapping(value={"/admin/content/fileBrowser.html"}, method=RequestMethod.GET)
+	@GetMapping({"/admin/content/fileBrowser.html"})
 	public String displayFileBrowser(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 
 
@@ -83,7 +83,7 @@ public class ContentImageController {
 	 * @throws Exception
 	 */
 	@PreAuthorize("hasRole('CONTENT')")
-	@RequestMapping(value={"/admin/content/contentImages.html","/admin/content/contentManagement.html"}, method=RequestMethod.GET)
+	@GetMapping({"/admin/content/contentImages.html","/admin/content/contentManagement.html"})
 	public String getContentImages(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 
 		this.setMenu(model, request);
@@ -94,7 +94,7 @@ public class ContentImageController {
 	
 	@SuppressWarnings({ "unchecked"})
 	@PreAuthorize("hasRole('CONTENT')")
-	@RequestMapping(value="/admin/content/images/paging.html", method=RequestMethod.POST)
+	@PostMapping("/admin/content/images/paging.html")
 	public @ResponseBody ResponseEntity<String> pageImages(HttpServletRequest request, HttpServletResponse response) {
 		AjaxResponse resp = new AjaxResponse();
 
@@ -130,7 +130,7 @@ public class ContentImageController {
 		
 		String returnString = resp.toJSONString();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<String>(returnString,httpHeaders,HttpStatus.OK);
 	}
 	
@@ -144,7 +144,7 @@ public class ContentImageController {
 	 * @throws Exception
 	 */
 	@PreAuthorize("hasRole('CONTENT')")
-	@RequestMapping(value="/admin/content/createContentImages.html", method=RequestMethod.GET)
+	@GetMapping("/admin/content/createContentImages.html")
     public String displayContentImagesCreate(final Model model, final HttpServletRequest request, final HttpServletResponse response) throws Exception {
       
 	    return ControllerConstants.Tiles.ContentImages.addContentImages;
@@ -169,7 +169,7 @@ public class ContentImageController {
 	 * @throws Exception
 	 */
 	@PreAuthorize("hasRole('CONTENT')")
-	@RequestMapping(value="/admin/content/saveContentImages.html", method=RequestMethod.POST)
+	@PostMapping("/admin/content/saveContentImages.html")
 	public String saveContentImages(@ModelAttribute(value="contentFiles") @Valid final ContentFiles contentImages, final BindingResult bindingResult,final Model model, final HttpServletRequest request) throws Exception{
 	    
 		this.setMenu(model, request);
@@ -214,7 +214,7 @@ public class ContentImageController {
 	 * @return
 	 */
 	@PreAuthorize("hasRole('CONTENT')")
-	@RequestMapping(value="/admin/content/removeImage.html", method=RequestMethod.POST)
+	@PostMapping("/admin/content/removeImage.html")
 	public @ResponseBody ResponseEntity<String> removeImage(HttpServletRequest request, HttpServletResponse response, Locale locale) {
 		String imageName = request.getParameter("name");
 
@@ -239,7 +239,7 @@ public class ContentImageController {
 		
 		String returnString = resp.toJSONString();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<String>(returnString,httpHeaders,HttpStatus.OK);
 	}
 	

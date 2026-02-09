@@ -1,11 +1,12 @@
 package com.salesmanager.shop.store.api.v1.customer;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.validation.Valid;
-
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.*;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.Validate;
-import org.apache.http.auth.AuthenticationException;
+import org.apache.hc.client5.http.auth.AuthenticationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,9 +18,11 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
@@ -39,20 +42,16 @@ import com.salesmanager.shop.store.security.PasswordRequest;
 import com.salesmanager.shop.store.security.user.JWTUser;
 import com.salesmanager.shop.utils.LanguageUtils;
 
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.SwaggerDefinition;
 import io.swagger.annotations.Tag;
-import springfox.documentation.annotations.ApiIgnore;
 
 @RestController
 @RequestMapping("/api/v1")
-@Api(tags = {"Customer authentication resource (Customer Authentication Api)"})
-@SwaggerDefinition(tags = {
-    @Tag(name = "Customer authentication resource", description = "Authenticates customer, register customer and reset customer password")
-})
+@OpenAPIDefinition(
+		tags = {
+				@Tag(name = "Customer authentication resource", description = "Authenticates customer, register customer and reset customer password")
+		}
+)
+@io.swagger.v3.oas.annotations.tags.Tag(name = "Customer authentication resource (Customer Authentication Api)")
 public class AuthenticateCustomerApi {
     
     private static final Logger LOGGER = LoggerFactory.getLogger(AuthenticateCustomerApi.class);
@@ -81,16 +80,16 @@ public class AuthenticateCustomerApi {
     /**
      * Create new customer for a given MerchantStore, then authenticate that customer
      */
-    @RequestMapping( value={"/customer/register"}, method=RequestMethod.POST, produces ={ "application/json" })
+    @PostMapping( value={"/customer/register"}, produces ={ "application/json" })
     @ResponseStatus(HttpStatus.CREATED)
-    @ApiOperation(httpMethod = "POST", value = "Registers a customer to the application", notes = "Used as self-served operation",response = AuthenticationResponse.class)
-	@ApiImplicitParams({ @ApiImplicitParam(name = "store", dataType = "string", defaultValue = "DEFAULT"),
-		@ApiImplicitParam(name = "lang", dataType = "string", defaultValue = "en") })
+    @Operation(method = "POST", summary = "Registers a customer to the application", description = "Used as self-served operation")
+	@Parameters({ @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+			@Parameter(name = "lang", schema = @Schema(defaultValue = "en")) })
     @ResponseBody
     public ResponseEntity<?> register(
     		@Valid @RequestBody PersistableCustomer customer, 
-			@ApiIgnore MerchantStore merchantStore,
-			@ApiIgnore Language language) throws Exception {
+			@Hidden MerchantStore merchantStore,
+			@Hidden Language language) throws Exception {
 
 
             customer.setUserName(customer.getEmailAddress());
@@ -144,8 +143,8 @@ public class AuthenticateCustomerApi {
      * @return
      * @throws AuthenticationException
      */
-    @RequestMapping(value = "/customer/login", method = RequestMethod.POST, produces ={ "application/json" })
-    @ApiOperation(httpMethod = "POST", value = "Authenticates a customer to the application", notes = "Customer can authenticate after registration, request is {\"username\":\"admin\",\"password\":\"password\"}",response = ResponseEntity.class)
+    @PostMapping(value = "/customer/login", produces ={ "application/json" })
+    @Operation(method = "POST", summary = "Authenticates a customer to the application", description = "Customer can authenticate after registration, request is {\"username\":\"admin\",\"password\":\"password\"}")
     @ResponseBody
     public ResponseEntity<?> authenticate(@RequestBody @Valid AuthenticationRequest authenticationRequest) throws AuthenticationException {
 
@@ -185,7 +184,7 @@ public class AuthenticateCustomerApi {
         return ResponseEntity.ok(new AuthenticationResponse(userDetails.getId(),token));
     }
 
-    @RequestMapping(value = "/auth/customer/refresh", method = RequestMethod.GET, produces ={ "application/json" })
+    @GetMapping(value = "/auth/customer/refresh", produces ={ "application/json" })
     public ResponseEntity<?> refreshToken(HttpServletRequest request) {
         String token = request.getHeader(tokenHeader);
 
@@ -201,8 +200,8 @@ public class AuthenticateCustomerApi {
     }
     
     @Deprecated //see ResetCustomerPasswordApi
-    @RequestMapping(value = "/customer/password/reset", method = RequestMethod.PUT, produces ={ "application/json" })
-    @ApiOperation(httpMethod = "POST", value = "Change customer password", notes = "Change password request object is {\"username\":\"test@email.com\"}",response = ResponseEntity.class)
+    @PutMapping(value = "/customer/password/reset", produces ={ "application/json" })
+    @Operation(method = "POST", summary = "Change customer password", description = "Change password request object is {\"username\":\"test@email.com\"}")
     public ResponseEntity<?> resetPassword(@RequestBody @Valid AuthenticationRequest authenticationRequest, HttpServletRequest request) {
 
 
@@ -226,8 +225,8 @@ public class AuthenticateCustomerApi {
     }
     
 
-    @RequestMapping(value = "/auth/customer/password", method = RequestMethod.POST, produces ={ "application/json" })
-    @ApiOperation(httpMethod = "PUT", value = "Sends a request to reset password", notes = "Password reset request is {\"username\":\"test@email.com\"}",response = ResponseEntity.class)
+    @PostMapping(value = "/auth/customer/password", produces ={ "application/json" })
+    @Operation(method = "PUT", summary = "Sends a request to reset password", description = "Password reset request is {\"username\":\"test@email.com\"}")
     public ResponseEntity<?> changePassword(@RequestBody @Valid PasswordRequest passwordRequest, HttpServletRequest request) {
 
 

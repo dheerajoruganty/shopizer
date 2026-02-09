@@ -7,10 +7,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.Validate;
@@ -18,10 +18,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BeanPropertyBindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.salesmanager.core.business.modules.integration.payment.impl.PayPalExpressCheckoutPayment;
@@ -84,7 +85,7 @@ public class ShoppingOrderPaymentController extends AbstractController {
 	 * @return
 	 * @throws Exception
 	 */
-	@RequestMapping(value = { "/order/payment/{action}/{paymentmethod}.html" }, method = RequestMethod.POST)
+	@PostMapping({ "/order/payment/{action}/{paymentmethod}.html" })
 	public @ResponseBody String paymentAction(@Valid @ModelAttribute(value = "order") ShopOrder order,
 			@PathVariable String action, @PathVariable String paymentmethod, HttpServletRequest request,
 			HttpServletResponse response, Locale locale) throws Exception {
@@ -213,7 +214,7 @@ public class ShoppingOrderPaymentController extends AbstractController {
 	}
 
 	// cancel - success paypal order
-	@RequestMapping(value = { "/paypal/checkout.html/{code}" }, method = RequestMethod.GET)
+	@GetMapping({ "/paypal/checkout.html/{code}" })
 	public String returnPayPalPayment(@PathVariable String code, HttpServletRequest request,
 			HttpServletResponse response, Locale locale) throws Exception {
 		if (Constants.SUCCESS.equals(code)) {

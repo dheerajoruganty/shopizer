@@ -111,8 +111,8 @@ public class ReadableProductDefinitionMapper implements Mapper<Product, Readable
 			returnDestination.setType(readableType);
 		}
 
-		if (returnDestination instanceof ReadableProductDefinitionFull) {
-			((ReadableProductDefinitionFull) returnDestination).setDescriptions(fulldescriptions);
+		if (returnDestination instanceof ReadableProductDefinitionFull full) {
+			full.setDescriptions(fulldescriptions);
 		}
 
 		return returnDestination;

@@ -4,11 +4,11 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
-import javax.inject.Inject;
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -20,9 +20,10 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 
 import com.salesmanager.core.business.exception.ConversionException;
 import com.salesmanager.core.business.exception.ServiceException;
@@ -113,7 +114,7 @@ public class CustomerRegistrationController extends AbstractController {
 
 
 
-	@RequestMapping(value="/registration.html", method=RequestMethod.GET)
+	@GetMapping("/registration.html")
 	public String displayRegistration(final Model model, final HttpServletRequest request, final HttpServletResponse response) throws Exception {
 
 		MerchantStore store = (MerchantStore)request.getAttribute(Constants.MERCHANT_STORE);
@@ -136,7 +137,7 @@ public class CustomerRegistrationController extends AbstractController {
 
 	}
 
-    @RequestMapping( value = "/register.html", method = RequestMethod.POST )
+    @PostMapping("/register.html")
     public String registerCustomer( @Valid
     @ModelAttribute("customer") SecuredShopPersistableCustomer customer, BindingResult bindingResult, Model model,
                                     HttpServletRequest request, HttpServletResponse response, final Locale locale )

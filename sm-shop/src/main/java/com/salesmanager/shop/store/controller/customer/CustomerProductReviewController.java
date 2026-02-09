@@ -32,15 +32,16 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.apache.commons.lang3.StringEscapeUtils;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -81,7 +82,7 @@ public class CustomerProductReviewController extends AbstractController {
 	private ImageFilePath imageUtils;
 
 	@PreAuthorize("hasRole('AUTH_CUSTOMER')")
-	@RequestMapping(value = "/review.html", method = RequestMethod.GET)
+	@GetMapping("/review.html")
 	public String displayProductReview(@RequestParam Long productId, Model model, HttpServletRequest request,
 			HttpServletResponse response) throws Exception {
 
@@ -141,7 +142,7 @@ public class CustomerProductReviewController extends AbstractController {
 	}
 
 	@PreAuthorize("hasRole('AUTH_CUSTOMER')")
-	@RequestMapping(value = "/review/submit.html", method = RequestMethod.POST)
+	@PostMapping("/review/submit.html")
 	public String submitProductReview(@ModelAttribute("review") PersistableProductReview review,
 			BindingResult bindingResult, Model model, HttpServletRequest request, HttpServletResponse response,
 			Locale locale) throws Exception {

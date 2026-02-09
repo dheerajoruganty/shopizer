@@ -1,7 +1,8 @@
 package com.salesmanager.shop.store.api.v1.product;
 
-import java.util.List;
-import javax.inject.Inject;
+import jakarta.inject.Inject;
+import io.swagger.v3.oas.annotations.*;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -24,13 +25,7 @@ import com.salesmanager.shop.model.catalog.product.type.ReadableProductTypeList;
 import com.salesmanager.shop.model.entity.Entity;
 import com.salesmanager.shop.model.entity.EntityExists;
 import com.salesmanager.shop.store.controller.product.facade.ProductTypeFacade;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.SwaggerDefinition;
 import io.swagger.annotations.Tag;
-import springfox.documentation.annotations.ApiIgnore;
 
 /**
  * API to create, read, update and delete a Product API to create Manufacturer
@@ -39,8 +34,10 @@ import springfox.documentation.annotations.ApiIgnore;
  */
 @RestController
 @RequestMapping("/api/v1")
-@Api(tags = { "Product type resource (Product Type Api)" })
-@SwaggerDefinition(tags = { @Tag(name = "Product type resource", description = "Manage product types") })
+@OpenAPIDefinition(
+		tags = {@Tag(name = "Product type resource", description = "Manage product types")}
+)
+@io.swagger.v3.oas.annotations.tags.Tag(name = "Product type resource (Product Type Api)")
 public class ProductTypeApi {
 
 	@Inject
@@ -49,34 +46,34 @@ public class ProductTypeApi {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ProductTypeApi.class);
 
 	@GetMapping(value = "/private/products/types", produces = MediaType.APPLICATION_JSON_VALUE)
-	@ApiOperation(httpMethod = "GET", value = "Get product types list", notes = "", produces = "application/json", response = List.class)
-	@ApiImplicitParams({ @ApiImplicitParam(name = "store", dataType = "String", defaultValue = "DEFAULT"),
-			@ApiImplicitParam(name = "lang", dataType = "String", defaultValue = "en") })
+	@Operation(method = "GET", summary = "Get product types list", description = "")
+	@Parameters({ @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+			@Parameter(name = "lang", schema = @Schema(defaultValue = "en")) })
 	public ReadableProductTypeList list(@RequestParam(name = "count", defaultValue = "10") int count,
-			@RequestParam(name = "page", defaultValue = "0") int page, @ApiIgnore MerchantStore merchantStore,
-			@ApiIgnore Language language) {
+			@RequestParam(name = "page", defaultValue = "0") int page, @Hidden MerchantStore merchantStore,
+			@Hidden Language language) {
 
 		return productTypeFacade.getByMerchant(merchantStore, language, count, page);
 
 	}
 
 	@GetMapping(value = "/private/products/type/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-	@ApiOperation(httpMethod = "GET", value = "Get product type", notes = "", produces = "application/json", response = ReadableProductType.class)
-	@ApiImplicitParams({ @ApiImplicitParam(name = "store", dataType = "String", defaultValue = "DEFAULT"),
-			@ApiImplicitParam(name = "lang", dataType = "String", defaultValue = "en") })
-	public ReadableProductType get(@PathVariable Long id, @ApiIgnore MerchantStore merchantStore,
-			@ApiIgnore Language language) {
+	@Operation(method = "GET", summary = "Get product type", description = "")
+	@Parameters({ @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+			@Parameter(name = "lang", schema = @Schema(defaultValue = "en")) })
+	public ReadableProductType get(@PathVariable Long id, @Hidden MerchantStore merchantStore,
+			@Hidden Language language) {
 
 		return productTypeFacade.get(merchantStore, id, language);
 
 	}
 
 	@GetMapping(value = "/private/products/type/unique", produces = MediaType.APPLICATION_JSON_VALUE)
-	@ApiOperation(httpMethod = "GET", value = "Verify if product type is unique", notes = "", produces = "application/json", response = ResponseEntity.class)
-	@ApiImplicitParams({ @ApiImplicitParam(name = "store", dataType = "String", defaultValue = "DEFAULT"),
-			@ApiImplicitParam(name = "lang", dataType = "String", defaultValue = "en") })
-	public ResponseEntity<EntityExists> exists(@RequestParam String code, @ApiIgnore MerchantStore merchantStore,
-			@ApiIgnore Language language) {
+	@Operation(method = "GET", summary = "Verify if product type is unique", description = "")
+	@Parameters({ @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+			@Parameter(name = "lang", schema = @Schema(defaultValue = "en")) })
+	public ResponseEntity<EntityExists> exists(@RequestParam String code, @Hidden MerchantStore merchantStore,
+			@Hidden Language language) {
 
 		boolean exists = productTypeFacade.exists(code, merchantStore, language);
 		return new ResponseEntity<EntityExists>(new EntityExists(exists), HttpStatus.OK);
@@ -84,11 +81,11 @@ public class ProductTypeApi {
 	}
 
 	@PostMapping(value = "/private/products/type", produces = MediaType.APPLICATION_JSON_VALUE)
-	@ApiOperation(httpMethod = "POST", value = "Create product type", notes = "", produces = "application/json", response = Entity.class)
-	@ApiImplicitParams({ @ApiImplicitParam(name = "store", dataType = "String", defaultValue = "DEFAULT"),
-			@ApiImplicitParam(name = "lang", dataType = "String", defaultValue = "en") })
-	public Entity create(@RequestBody PersistableProductType type, @ApiIgnore MerchantStore merchantStore,
-			@ApiIgnore Language language) {
+	@Operation(method = "POST", summary = "Create product type", description = "")
+	@Parameters({ @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+			@Parameter(name = "lang", schema = @Schema(defaultValue = "en")) })
+	public Entity create(@RequestBody PersistableProductType type, @Hidden MerchantStore merchantStore,
+			@Hidden Language language) {
 
 		Long id = productTypeFacade.save(type, merchantStore, language);
 		Entity entity = new Entity();
@@ -98,21 +95,21 @@ public class ProductTypeApi {
 	}
 
 	@PutMapping(value = "/private/products/type/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-	@ApiOperation(httpMethod = "PUT", value = "Update product type", notes = "", produces = "application/json", response = Void.class)
-	@ApiImplicitParams({ @ApiImplicitParam(name = "store", dataType = "String", defaultValue = "DEFAULT"),
-			@ApiImplicitParam(name = "lang", dataType = "String", defaultValue = "en") })
+	@Operation(method = "PUT", summary = "Update product type", description = "")
+	@Parameters({ @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+			@Parameter(name = "lang", schema = @Schema(defaultValue = "en")) })
 	public void update(@RequestBody PersistableProductType type, @PathVariable Long id,
-			@ApiIgnore MerchantStore merchantStore, @ApiIgnore Language language) {
+			@Hidden MerchantStore merchantStore, @Hidden Language language) {
 
 		productTypeFacade.update(type, id, merchantStore, language);
 
 	}
 
 	@DeleteMapping(value = "/private/products/type/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-	@ApiOperation(httpMethod = "DELETE", value = "Delete product type", notes = "", produces = "application/json", response = Void.class)
-	@ApiImplicitParams({ @ApiImplicitParam(name = "store", dataType = "String", defaultValue = "DEFAULT"),
-			@ApiImplicitParam(name = "lang", dataType = "String", defaultValue = "en") })
-	public void delete(@PathVariable Long id, @ApiIgnore MerchantStore merchantStore, @ApiIgnore Language language) {
+	@Operation(method = "DELETE", summary = "Delete product type", description = "")
+	@Parameters({ @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+			@Parameter(name = "lang", schema = @Schema(defaultValue = "en")) })
+	public void delete(@PathVariable Long id, @Hidden MerchantStore merchantStore, @Hidden Language language) {
 
 		productTypeFacade.delete(id, merchantStore, language);
 

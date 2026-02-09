@@ -1,9 +1,10 @@
 package com.salesmanager.shop.admin.model.permission;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 
 import com.salesmanager.core.model.user.Group;
 
@@ -12,6 +13,7 @@ public class GroupDetails implements Serializable {
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 	@Valid
 	private Group group;

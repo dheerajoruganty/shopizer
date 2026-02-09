@@ -2,9 +2,12 @@ package com.salesmanager.shop.store.api.v1.customer;
 
 import java.util.List;
 
-import javax.inject.Inject;
-import javax.validation.Valid;
-
+import jakarta.inject.Inject;
+import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.Hidden;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -27,10 +30,6 @@ import com.salesmanager.shop.model.customer.ReadableCustomerReview;
 import com.salesmanager.shop.store.controller.customer.facade.CustomerFacade;
 import com.salesmanager.shop.store.controller.store.facade.StoreFacade;
 import com.salesmanager.shop.utils.LanguageUtils;
-
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import springfox.documentation.annotations.ApiIgnore;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -63,25 +62,25 @@ public class CustomerReviewApi {
    */
   @PostMapping("/private/customers/{id}/reviews")
   @ResponseStatus(HttpStatus.CREATED)
-  @ApiImplicitParams({
-      @ApiImplicitParam(name = "store", dataType = "string", defaultValue = "DEFAULT"),
-      @ApiImplicitParam(name = "lang", dataType = "string", defaultValue = "en")
+  @Parameters({
+		  @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+		  @Parameter(name = "lang", schema = @Schema(defaultValue = "en"))
   })
   public PersistableCustomerReview create(
       @PathVariable final Long id,
       @Valid @RequestBody PersistableCustomerReview review,
-      @ApiIgnore MerchantStore merchantStore,
-      @ApiIgnore Language language) {
+      @Hidden MerchantStore merchantStore,
+      @Hidden Language language) {
     return customerFacade.createCustomerReview(id, review, merchantStore, language);
   }
 
   @GetMapping("/customers/{id}/reviews")
-  @ApiImplicitParams({
-      @ApiImplicitParam(name = "store", dataType = "string", defaultValue = "DEFAULT"),
-      @ApiImplicitParam(name = "lang", dataType = "string", defaultValue = "en")
+  @Parameters({
+		  @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+		  @Parameter(name = "lang", schema = @Schema(defaultValue = "en"))
   })
   public List<ReadableCustomerReview> getAll(
-      @PathVariable final Long id, @ApiIgnore MerchantStore merchantStore, @ApiIgnore Language language) {
+      @PathVariable final Long id, @Hidden MerchantStore merchantStore, @Hidden Language language) {
     return customerFacade.getAllCustomerReviewsByReviewed(id, merchantStore, language);
   }
 
@@ -90,8 +89,8 @@ public class CustomerReviewApi {
       @PathVariable final Long id,
       @PathVariable final Long reviewId,
       @Valid @RequestBody PersistableCustomerReview review,
-      @ApiIgnore MerchantStore merchantStore,
-      @ApiIgnore Language language) {
+      @Hidden MerchantStore merchantStore,
+      @Hidden Language language) {
       return customerFacade.updateCustomerReview(id, reviewId, review, merchantStore, language);
 	}
 
@@ -99,8 +98,8 @@ public class CustomerReviewApi {
   public void delete(
       @PathVariable final Long id,
       @PathVariable final Long reviewId,
-      @ApiIgnore MerchantStore merchantStore,
-      @ApiIgnore Language language) {
+      @Hidden MerchantStore merchantStore,
+      @Hidden Language language) {
     customerFacade.deleteCustomerReview(id, reviewId, merchantStore, language);
   }
 }

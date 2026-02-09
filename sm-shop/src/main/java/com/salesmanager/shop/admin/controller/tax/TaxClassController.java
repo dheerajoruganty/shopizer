@@ -21,15 +21,15 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -51,7 +51,7 @@ public class TaxClassController {
 
 	
 	@PreAuthorize("hasRole('TAX')")
-	@RequestMapping(value={"/admin/tax/taxclass/list.html"}, method=RequestMethod.GET)
+	@GetMapping({"/admin/tax/taxclass/list.html"})
 	public String displayTaxClasses(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		setMenu(model, request);
@@ -66,7 +66,7 @@ public class TaxClassController {
 	
 	
 	@PreAuthorize("hasRole('TAX')")
-	@RequestMapping(value = "/admin/tax/taxclass/paging.html", method = RequestMethod.POST)
+	@PostMapping("/admin/tax/taxclass/paging.html")
 	public @ResponseBody
 	ResponseEntity<String> pageTaxClasses(HttpServletRequest request,
 			HttpServletResponse response, Locale locale) {
@@ -97,12 +97,12 @@ public class TaxClassController {
 		
 		String returnString = resp.toJSONString();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<String>(returnString,httpHeaders,HttpStatus.OK);
 	}
 	
 	@PreAuthorize("hasRole('TAX')")
-	@RequestMapping(value="/admin/tax/taxclass/save.html", method=RequestMethod.POST)
+	@PostMapping("/admin/tax/taxclass/save.html")
 	public String saveTaxClass(@Valid @ModelAttribute("taxClass") TaxClass taxClass, BindingResult result, Model model, HttpServletRequest request, Locale locale) throws Exception {
 		
 		
@@ -141,7 +141,7 @@ public class TaxClassController {
 	
 	
 	@PreAuthorize("hasRole('TAX')")
-	@RequestMapping(value="/admin/tax/taxclass/update.html", method=RequestMethod.POST)
+	@PostMapping("/admin/tax/taxclass/update.html")
 	public String updateTaxClass(@Valid @ModelAttribute("taxClass") TaxClass taxClass, BindingResult result, Model model, HttpServletRequest request, Locale locale) throws Exception {
 		
 		
@@ -180,7 +180,7 @@ public class TaxClassController {
 	
 	
 	@PreAuthorize("hasRole('TAX')")
-	@RequestMapping(value="/admin/tax/taxclass/remove.html", method=RequestMethod.POST)
+	@PostMapping("/admin/tax/taxclass/remove.html")
 	public @ResponseBody ResponseEntity<String> removeTaxClass(HttpServletRequest request, Locale locale) throws Exception {
 		
 		//do not remove super admin
@@ -189,7 +189,7 @@ public class TaxClassController {
 
 		AjaxResponse resp = new AjaxResponse();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 
 		try {
 			
@@ -257,7 +257,7 @@ public class TaxClassController {
 	}
 	
 	@PreAuthorize("hasRole('TAX')")
-	@RequestMapping(value="/admin/tax/taxclass/edit.html", method=RequestMethod.GET)
+	@GetMapping("/admin/tax/taxclass/edit.html")
 	public String editTaxClass(@ModelAttribute("id") String id, Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 		
 		setMenu(model,request);

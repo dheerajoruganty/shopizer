@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,9 +22,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
@@ -65,7 +65,7 @@ public class GroupsController {
 
 
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value = "/admin/groups/editGroup.html", method = RequestMethod.GET)
+	@GetMapping("/admin/groups/editGroup.html")
 	public String displayGroup(@RequestParam("id") Integer groupId, Model model,
 			Locale locale, HttpServletRequest request, HttpServletResponse response)
 			throws Exception {
@@ -99,7 +99,7 @@ public class GroupsController {
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value = "/admin/groups/delete.html", method = RequestMethod.POST)
+	@PostMapping("/admin/groups/delete.html")
 	public @ResponseBody ResponseEntity<String> delete(Model model,
 			Locale locale, HttpServletRequest request, HttpServletResponse response)
 			throws Exception {
@@ -109,7 +109,7 @@ public class GroupsController {
 
 		AjaxResponse resp = new AjaxResponse();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		
 
 		try {
@@ -158,7 +158,7 @@ public class GroupsController {
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value = "/admin/group/save.html", method = RequestMethod.POST)
+	@PostMapping("/admin/group/save.html")
 	public String save(@Valid @ModelAttribute("group") GroupDetails group, BindingResult result, Locale locale, Model model,
 			HttpServletRequest request, HttpServletResponse response)
 			throws Exception {
@@ -205,7 +205,7 @@ public class GroupsController {
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value = "/admin/groups/new.html", method = RequestMethod.GET)
+	@GetMapping("/admin/groups/new.html")
 	public String displayGroup(Model model,
 			HttpServletRequest request, HttpServletResponse response)
 			throws Exception {
@@ -233,7 +233,7 @@ public class GroupsController {
 
 
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value = "/admin/groups/groups.html", method = RequestMethod.GET)
+	@GetMapping("/admin/groups/groups.html")
 	public String displayGroups(Model model, HttpServletRequest request,
 			HttpServletResponse response) throws Exception {
 
@@ -246,7 +246,7 @@ public class GroupsController {
 
 	
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value = "/admin/groups/paging.html", method = RequestMethod.POST)
+	@PostMapping("/admin/groups/paging.html")
 	public @ResponseBody
 	ResponseEntity<String> pageGroups(HttpServletRequest request,
 			HttpServletResponse response, Locale locale) {
@@ -288,7 +288,7 @@ public class GroupsController {
 		
 		String returnString = resp.toJSONString();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<String>(returnString,httpHeaders,HttpStatus.OK);
 	}
 	

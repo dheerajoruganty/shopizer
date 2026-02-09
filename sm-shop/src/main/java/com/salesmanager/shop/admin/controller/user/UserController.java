@@ -8,12 +8,12 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-import javax.inject.Inject;
-import javax.inject.Named;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -28,9 +28,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.salesmanager.core.business.exception.ServiceException;
@@ -99,7 +99,7 @@ public class UserController {
 	private final static String NEW_USER_TMPL = "email_template_new_user.ftl";
 	
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value="/admin/users/list.html", method=RequestMethod.GET)
+	@GetMapping("/admin/users/list.html")
 	public String displayUsers(Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 
 		//The users are retrieved from the paging method
@@ -115,7 +115,7 @@ public class UserController {
 	 */
 	@SuppressWarnings("unchecked")
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value = "/admin/users/paging.html", method = RequestMethod.POST)
+	@PostMapping("/admin/users/paging.html")
 	public @ResponseBody
 	ResponseEntity<String> pageUsers(HttpServletRequest request,
 			HttpServletResponse response) {
@@ -167,7 +167,7 @@ public class UserController {
 	}
 
 	@PreAuthorize("hasRole('AUTH')")
-	@RequestMapping(value="/admin/users/password.html", method=RequestMethod.GET)
+	@GetMapping("/admin/users/password.html")
 	public String displayChangePassword(Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 		setMenu(model,request);
 		String userName = request.getRemoteUser();
@@ -183,7 +183,7 @@ public class UserController {
 	
 	
 	@PreAuthorize("hasRole('AUTH')")
-	@RequestMapping(value="/admin/users/savePassword.html", method=RequestMethod.POST)
+	@PostMapping("/admin/users/savePassword.html")
 	public String changePassword(@ModelAttribute("password") Password password, BindingResult result, Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 		setMenu(model,request);
 		String userName = request.getRemoteUser();
@@ -243,7 +243,7 @@ public class UserController {
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value="/admin/users/createUser.html", method=RequestMethod.GET)
+	@GetMapping("/admin/users/createUser.html")
 	public String displayUserCreate(Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 		return displayUser(null,model,request,response,locale);
 	}
@@ -260,7 +260,7 @@ public class UserController {
 	 * @throws Exception
 	 */
 	@PreAuthorize("hasRole('AUTH')")
-	@RequestMapping(value="/admin/users/displayStoreUser.html", method=RequestMethod.GET)
+	@GetMapping("/admin/users/displayStoreUser.html")
 	public String displayUserEdit(@ModelAttribute("id") Long id, Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 
 		User dbUser = userService.getById(id);
@@ -285,7 +285,7 @@ public class UserController {
 	 * @throws Exception
 	 */
 	@PreAuthorize("hasRole('AUTH')")
-	@RequestMapping(value="/admin/users/displayUser.html", method=RequestMethod.GET)
+	@GetMapping("/admin/users/displayUser.html")
 	public String displayUserEdit(Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 		
 		
@@ -398,7 +398,7 @@ public class UserController {
 	}
 	
 	@PreAuthorize("hasRole('AUTH')")
-	@RequestMapping(value="/admin/users/checkUserCode.html", method=RequestMethod.POST)
+	@PostMapping("/admin/users/checkUserCode.html")
 	public @ResponseBody ResponseEntity<String> checkUserCode(HttpServletRequest request, HttpServletResponse response, Locale locale) {
 		String code = request.getParameter("code");
 		String id = request.getParameter("id");
@@ -406,7 +406,7 @@ public class UserController {
 		AjaxResponse resp = new AjaxResponse();
 		
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		
 		try {
 			
@@ -464,7 +464,7 @@ public class UserController {
 	}
 	
 	@PreAuthorize("hasRole('AUTH')")
-	@RequestMapping(value="/admin/users/save.html", method=RequestMethod.POST)
+	@PostMapping("/admin/users/save.html")
 	public String saveUser(@Valid @ModelAttribute("user") User user, BindingResult result, Model model, HttpServletRequest request, Locale locale) throws Exception {
 
 
@@ -632,7 +632,7 @@ public class UserController {
 	}
 	
 	@PreAuthorize("hasRole('AUTH')")
-	@RequestMapping(value="/admin/users/remove.html", method=RequestMethod.POST)
+	@PostMapping("/admin/users/remove.html")
 	public @ResponseBody ResponseEntity<String> removeUser(HttpServletRequest request, Locale locale) throws Exception {
 		
 		//do not remove super admin
@@ -641,7 +641,7 @@ public class UserController {
 
 		AjaxResponse resp = new AjaxResponse();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		
 		String userName = request.getRemoteUser();
 		User remoteUser = userService.getByUserName(userName);
@@ -723,12 +723,12 @@ public class UserController {
 	}
 	
 	//password reset functionality  ---  Sajid Shajahan  
-	@RequestMapping(value="/admin/users/resetPassword.html", method=RequestMethod.POST)
+	@PostMapping("/admin/users/resetPassword.html")
 	public @ResponseBody ResponseEntity<String> resetPassword(HttpServletRequest request, HttpServletResponse response, Locale locale) {
 		
 		AjaxResponse resp = new AjaxResponse();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 	    
 		String userName = request.getParameter("username");
 		
@@ -782,7 +782,7 @@ public class UserController {
 		return new ResponseEntity<String>(returnString,httpHeaders,HttpStatus.OK);
 	}
 	//password reset functionality  ---  Sajid Shajahan
-	@RequestMapping(value="/admin/users/resetPasswordSecurityQtn.html", method=RequestMethod.POST)
+	@PostMapping("/admin/users/resetPasswordSecurityQtn.html")
 	public @ResponseBody ResponseEntity<String> resetPasswordSecurityQtn(@ModelAttribute(value="userReset") UserReset userReset,HttpServletRequest request, HttpServletResponse response, Locale locale) {
 		
 		MerchantStore store = (MerchantStore)request.getAttribute(Constants.ADMIN_STORE);
@@ -859,7 +859,7 @@ public class UserController {
 		
 		String returnString = resp.toJSONString();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<String>(returnString,httpHeaders,HttpStatus.OK);
 	}
 	

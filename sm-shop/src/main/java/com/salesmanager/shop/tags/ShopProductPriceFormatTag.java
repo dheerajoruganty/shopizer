@@ -1,9 +1,10 @@
 package com.salesmanager.shop.tags;
 
+import java.io.Serial;
 import java.math.BigDecimal;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,12 +20,12 @@ import com.salesmanager.shop.constants.Constants;
 
 
 public class ShopProductPriceFormatTag extends RequestContextAwareTag  {
-	
-	
+
 
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ShopProductPriceFormatTag.class);

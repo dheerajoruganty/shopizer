@@ -3,18 +3,21 @@ package com.salesmanager.shop.store.api.v1.product;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletResponse;
+import io.swagger.v3.oas.annotations.*;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.collections4.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import com.salesmanager.core.business.services.catalog.product.PricingService;
@@ -32,13 +35,7 @@ import com.salesmanager.shop.populator.catalog.ReadableFinalPricePopulator;
 import com.salesmanager.shop.store.controller.category.facade.CategoryFacade;
 import com.salesmanager.shop.utils.ImageFilePath;
 
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.SwaggerDefinition;
 import io.swagger.annotations.Tag;
-import springfox.documentation.annotations.ApiIgnore;
 
 /**
  * API to get product variant
@@ -47,10 +44,12 @@ import springfox.documentation.annotations.ApiIgnore;
  */
 @Controller
 @RequestMapping("/api/v1")
-@Api(tags = {"Product variant resource (Product variant Api)"})
-@SwaggerDefinition(tags = {
-    @Tag(name = "Product variant resource", description = "List variation of products by different grouping")
-})
+@OpenAPIDefinition(
+		tags = {
+				@Tag(name = "Product variant resource", description = "List variation of products by different grouping")
+		}
+)
+@io.swagger.v3.oas.annotations.tags.Tag(name = "Product variant resource (Product variant Api)")
 public class ProductVariantApi {
 
 
@@ -68,24 +67,22 @@ public class ProductVariantApi {
   private static final Logger LOGGER = LoggerFactory.getLogger(ProductVariantApi.class);
 
 
-  @RequestMapping(value = "/products/{id}/variant", method = RequestMethod.POST)
+  @PostMapping("/products/{id}/variant")
   @ResponseStatus(HttpStatus.OK)
-  @ApiOperation(
-      httpMethod = "POST",
-      value = "Get product price variation based on selected product",
-      notes = "",
-      produces = "application/json",
-      response = ReadableProductPrice.class)
+  @Operation(
+      method = "POST",
+      summary = "Get product price variation based on selected product",
+      description = "")
   @ResponseBody
-  @ApiImplicitParams({
-      @ApiImplicitParam(name = "store", dataType = "String", defaultValue = "DEFAULT"),
-      @ApiImplicitParam(name = "lang", dataType = "String", defaultValue = "en")
+  @Parameters({
+		  @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+		  @Parameter(name = "lang", schema = @Schema(defaultValue = "en"))
   })
   public ReadableProductPrice calculateVariant(
       @PathVariable final Long id,
       @RequestBody ReadableSelectedProductVariant options,
-      @ApiIgnore MerchantStore merchantStore,
-      @ApiIgnore Language language,
+      @Hidden MerchantStore merchantStore,
+      @Hidden Language language,
       HttpServletResponse response)
       throws Exception {
 
@@ -128,23 +125,21 @@ public class ProductVariantApi {
   }
 
   
-  @RequestMapping(value = "/category/{id}/variants", method = RequestMethod.GET)
+  @GetMapping("/category/{id}/variants")
   @ResponseStatus(HttpStatus.OK)
-  @ApiOperation(
-      httpMethod = "GET",
-      value = "Get all variation for all items in a given category",
-      notes = "",
-      produces = "application/json",
-      response = List.class)
+  @Operation(
+      method = "GET",
+      summary = "Get all variation for all items in a given category",
+      description = "")
   @ResponseBody
-  @ApiImplicitParams({
-      @ApiImplicitParam(name = "store", dataType = "String", defaultValue = "DEFAULT"),
-      @ApiImplicitParam(name = "lang", dataType = "String", defaultValue = "en")
+  @Parameters({
+		  @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+		  @Parameter(name = "lang", schema = @Schema(defaultValue = "en"))
   })
   public List<ReadableProductVariant> categoryVariantList(
       @PathVariable final Long id, //category id
-      @ApiIgnore MerchantStore merchantStore,
-      @ApiIgnore Language language,
+      @Hidden MerchantStore merchantStore,
+      @Hidden Language language,
       HttpServletResponse response)
       throws Exception {
     

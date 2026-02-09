@@ -1,8 +1,12 @@
 package com.salesmanager.shop.store.api.v1.marketplace;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import io.swagger.v3.oas.annotations.Hidden;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -29,11 +33,6 @@ import com.salesmanager.shop.store.controller.store.facade.StoreFacade;
 import com.salesmanager.shop.store.controller.user.facade.UserFacade;
 import com.salesmanager.shop.utils.LanguageUtils;
 
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
-import springfox.documentation.annotations.ApiIgnore;
-
 @RestController
 @RequestMapping("/api/v1")
 public class MarketPlaceApi {
@@ -55,7 +54,7 @@ public class MarketPlaceApi {
 	 * merchant store
 	 */
 	@GetMapping("/private/marketplace/{store}")
-	@ApiOperation(httpMethod = "GET", value = "Get market place meta-data", notes = "", produces = "application/json", response = ReadableMarketPlace.class)
+	@Operation(method = "GET", summary = "Get market place meta-data", description = "")
 	public ReadableMarketPlace marketPlace(@PathVariable String store,
 			@RequestParam(value = "lang", required = false) String lang) {
 
@@ -65,8 +64,8 @@ public class MarketPlaceApi {
 
 	// signup new merchant
 	@PostMapping("/store/signup")
-	@ApiOperation(httpMethod = "POST", value = "Signup store", notes = "", produces = "application/json", response = Void.class)
-	public void signup(@RequestBody SignupStore store, @ApiIgnore Language language) {
+	@Operation(method = "POST", summary = "Signup store", description = "")
+	public void signup(@RequestBody SignupStore store, @Hidden Language language) {
 
 		ReadableUser user = null;
 		try {
@@ -97,12 +96,12 @@ public class MarketPlaceApi {
 	
 	@ResponseStatus(HttpStatus.OK)
 	@GetMapping(value = { "/store/{store}/signup/{token}" }, produces = MediaType.APPLICATION_JSON_VALUE)
-	@ApiOperation(httpMethod = "GET", value = "Validate store signup token", notes = "", response = Void.class)
-	@ApiImplicitParams({ @ApiImplicitParam(name = "store", dataType = "String", defaultValue = "DEFAULT"),
-			@ApiImplicitParam(name = "lang", dataType = "String", defaultValue = "en") })
+	@Operation(method = "GET", summary = "Validate store signup token", description = "")
+	@Parameters({ @Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+			@Parameter(name = "lang", schema = @Schema(defaultValue = "en")) })
 	public void storeSignupVerify(@PathVariable String store, @PathVariable String token,
-			@ApiIgnore MerchantStore merchantStore, 
-			@ApiIgnore Language language) {
+			@Hidden MerchantStore merchantStore, 
+			@Hidden Language language) {
 
 		/**
 		 * Receives signup token. Needs to validate if a store

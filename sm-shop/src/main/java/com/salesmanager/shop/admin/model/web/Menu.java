@@ -2,6 +2,7 @@ package com.salesmanager.shop.admin.model.web;
 
 
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,10 +10,11 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Menu implements Serializable {
-	
+
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private String code;
 	private String url;

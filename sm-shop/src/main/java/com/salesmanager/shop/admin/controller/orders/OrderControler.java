@@ -42,15 +42,15 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.util.*;
 import java.util.regex.Pattern;
 
@@ -107,7 +107,7 @@ private static final Logger LOGGER = LoggerFactory.getLogger(OrderControler.clas
 
 
 	@PreAuthorize("hasRole('ORDER')")
-	@RequestMapping(value="/admin/orders/editOrder.html", method=RequestMethod.GET)
+	@GetMapping("/admin/orders/editOrder.html")
 	public String displayOrderEdit(@RequestParam("id") long orderId, Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 
 		return displayOrder(orderId,model,request,response);
@@ -212,7 +212,7 @@ private static final Logger LOGGER = LoggerFactory.getLogger(OrderControler.clas
 	
 
 	@PreAuthorize("hasRole('ORDER')")
-	@RequestMapping(value="/admin/orders/save.html", method=RequestMethod.POST)
+	@PostMapping("/admin/orders/save.html")
 	public String saveOrder(@Valid @ModelAttribute("order") com.salesmanager.shop.admin.model.orders.Order entityOrder, BindingResult result, Model model, HttpServletRequest request, Locale locale) throws Exception {
 		boolean statusOrCommentsChanged = false;
 		OrderStatusHistory orderStatusHistory = new OrderStatusHistory();

@@ -1,5 +1,6 @@
 package com.salesmanager.shop.model.shoppingcart;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -17,6 +18,7 @@ public class ReadableShoppingCartItem extends ReadableProduct implements Seriali
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private BigDecimal subTotal;
 	private String displaySubTotal;

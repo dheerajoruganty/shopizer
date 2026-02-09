@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
@@ -26,7 +27,8 @@ public class ShopPermission implements Serializable
     private ShopGroup shopGroup;
     @JsonIgnore
     private Map<String, Object> additionalProperties = new HashMap<String, Object>();
-    private final static long serialVersionUID = -7938476709520334066L;
+	@Serial
+	private final static long serialVersionUID = -7938476709520334066L;
 
     @JsonProperty("type")
     public String getType() {

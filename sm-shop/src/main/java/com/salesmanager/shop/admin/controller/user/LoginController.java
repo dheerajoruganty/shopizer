@@ -5,17 +5,16 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.GetMapping;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Controller
 public class LoginController {
 	
 
-	@RequestMapping(value="/admin/logon.html", method=RequestMethod.GET)
+	@GetMapping("/admin/logon.html")
 	public String displayLogin(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		//WEB-INF/views/admin/logon.jsp
@@ -25,7 +24,7 @@ public class LoginController {
 	}
 	
 
-	@RequestMapping(value="/admin/denied.html", method=RequestMethod.GET)
+	@GetMapping("/admin/denied.html")
 	public String displayDenied(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		
@@ -41,7 +40,7 @@ public class LoginController {
 		
 	}
 	
-	@RequestMapping(value="/admin/unauthorized.html", method=RequestMethod.GET)
+	@GetMapping("/admin/unauthorized.html")
 	public String unauthorized(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		return "admin/unauthorized";
 	}

@@ -4,18 +4,21 @@ import com.salesmanager.core.model.catalog.product.image.ProductImage;
 import com.salesmanager.core.model.catalog.product.manufacturer.ManufacturerDescription;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.validation.Valid;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 
 public class Manufacturer implements Serializable {
-	
+
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = -4531526676134574984L;
 
 	/**
@@ -28,7 +31,7 @@ public class Manufacturer implements Serializable {
 	@Valid
 	private List<ManufacturerDescription> descriptions = new ArrayList<ManufacturerDescription>();
 	
-	private Integer order = new Integer(0);
+	private Integer order = Integer.valueOf(0);
 	private MultipartFile image = null;
 	@NotNull
 	private String code;

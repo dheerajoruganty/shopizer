@@ -1,8 +1,10 @@
 package com.salesmanager.shop.tags;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.jsp.JspException;
+import java.io.Serial;
+
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.jsp.JspException;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -18,13 +20,13 @@ import com.salesmanager.shop.utils.FilePathUtils;
 import com.salesmanager.shop.utils.ImageFilePath;
 
 
-
 public class ShopProductImageUrlTag extends RequestContextAwareTag {
-	
-	
+
+
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 6319855234657139862L;
 	
 	private static final Logger LOGGER = LoggerFactory.getLogger(ShopProductImageUrlTag.class);

@@ -7,10 +7,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -28,7 +28,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -137,7 +139,7 @@ public class CustomerAccountController extends AbstractController {
 	 * @return
 	 * @throws Exception
 	 */
-	@RequestMapping(value="/customLogon.html", method=RequestMethod.GET)
+	@GetMapping("/customLogon.html")
 	public String displayLogon(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 
@@ -154,7 +156,7 @@ public class CustomerAccountController extends AbstractController {
 	}
 	
 	
-	@RequestMapping(value="/accountSummary.json", method=RequestMethod.GET)
+	@GetMapping("/accountSummary.json")
 	public @ResponseBody ReadableCustomer customerInformation(@RequestParam String userName, Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 	
 	
@@ -200,7 +202,7 @@ public class CustomerAccountController extends AbstractController {
 	}
 		
 	@PreAuthorize("hasRole('AUTH_CUSTOMER')")
-	@RequestMapping(value="/account.html", method=RequestMethod.GET)
+	@GetMapping("/account.html")
 	public String displayCustomerAccount(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 
@@ -216,7 +218,7 @@ public class CustomerAccountController extends AbstractController {
 	}
 	
 	@PreAuthorize("hasRole('AUTH_CUSTOMER')")
-	@RequestMapping(value="/password.html", method=RequestMethod.GET)
+	@GetMapping("/password.html")
 	public String displayCustomerChangePassword(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 
@@ -233,7 +235,7 @@ public class CustomerAccountController extends AbstractController {
 	}
 	
 	@PreAuthorize("hasRole('AUTH_CUSTOMER')")
-	@RequestMapping(value="/changePassword.html", method=RequestMethod.POST)
+	@PostMapping("/changePassword.html")
 	public String changePassword(@Valid @ModelAttribute(value="password") CustomerPassword password, BindingResult bindingResult, Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 		
 
@@ -299,13 +301,13 @@ public class CustomerAccountController extends AbstractController {
 	 * @throws Exception
 	 */
 	@PreAuthorize("hasRole('AUTH_CUSTOMER')")
-	@RequestMapping(value={"/attributes/save.html"}, method=RequestMethod.POST)
+	@PostMapping({"/attributes/save.html"})
 	public @ResponseBody ResponseEntity<String> saveCustomerAttributes(HttpServletRequest request, Locale locale) throws Exception {
 		
 
 		AjaxResponse resp = new AjaxResponse();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		
 		MerchantStore store = (MerchantStore)request.getAttribute(Constants.MERCHANT_STORE);
 		
@@ -369,14 +371,14 @@ public class CustomerAccountController extends AbstractController {
 						String key = parameterKey[0];
 						String value = parameterKey[1];
 						//should be on
-						customerOption = customerOptionService.getById(new Long(key));
-						customerOptionValue = customerOptionValueService.getById(new Long(value));
+						customerOption = customerOptionService.getById(Long.valueOf(key));
+						customerOptionValue = customerOptionValueService.getById(Long.valueOf(value));
 						
 
 						
 					} else {
-						customerOption = customerOptionService.getById(new Long(parameterName));
-						customerOptionValue = customerOptionValueService.getById(new Long(parameterValue));
+						customerOption = customerOptionService.getById(Long.valueOf(parameterName));
+						customerOptionValue = customerOptionValueService.getById(Long.valueOf(parameterValue));
 
 					}
 					
@@ -439,7 +441,7 @@ public class CustomerAccountController extends AbstractController {
 
 	@PreAuthorize("hasRole('AUTH_CUSTOMER')")
 	//@Secured("AUTH_CUSTOMER")
-	@RequestMapping(value="/billing.html", method=RequestMethod.GET)
+	@GetMapping("/billing.html")
     public String displayCustomerBillingAddress(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
         
 

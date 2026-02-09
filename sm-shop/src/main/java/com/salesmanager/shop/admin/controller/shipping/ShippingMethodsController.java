@@ -16,14 +16,14 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.*;
 
 @Controller
@@ -46,7 +46,7 @@ public class ShippingMethodsController {
 	 * @throws Exception
 	 */
 	@PreAuthorize("hasRole('SHIPPING')")
-	@RequestMapping(value="/admin/shipping/shippingMethods.html", method=RequestMethod.GET)
+	@GetMapping("/admin/shipping/shippingMethods.html")
 	public String displayShippingMethods(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 
 
@@ -70,7 +70,7 @@ public class ShippingMethodsController {
 		
 	}
 	@PreAuthorize("hasRole('SHIPPING')")
-	@RequestMapping(value="/admin/shipping/shippingMethod.html", method=RequestMethod.GET)
+	@GetMapping("/admin/shipping/shippingMethod.html")
 	public String displayShippingMethod(@RequestParam("code") String code, Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 
 
@@ -97,7 +97,7 @@ public class ShippingMethodsController {
 		
 	}
 	@PreAuthorize("hasRole('SHIPPING')")
-	@RequestMapping(value="/admin/shipping/saveShippingMethod.html", method=RequestMethod.POST)
+	@PostMapping("/admin/shipping/saveShippingMethod.html")
 	public String saveShippingMethod(@ModelAttribute("configuration") IntegrationConfiguration configuration, BindingResult result, Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 
 
@@ -117,10 +117,10 @@ public class ShippingMethodsController {
 		try {
 			shippingService.saveShippingQuoteModuleConfiguration(configuration, store);
 		} catch (Exception e) {
-			if(e instanceof IntegrationException) {
-				if(((IntegrationException)e).getErrorCode()==IntegrationException.ERROR_VALIDATION_SAVE) {
+			if(e instanceof IntegrationException exception) {
+				if(exception.getErrorCode()==IntegrationException.ERROR_VALIDATION_SAVE) {
 					
-					List<String> errorCodes = ((IntegrationException)e).getErrorFields();
+					List<String> errorCodes = exception.getErrorFields();
 					for(String errorCode : errorCodes) {
 						model.addAttribute(errorCode,messages.getMessage("message.fielderror", locale));
 					}
@@ -141,7 +141,7 @@ public class ShippingMethodsController {
 	}
 	
 	@PreAuthorize("hasRole('SHIPPING')")
-	@RequestMapping(value="/admin/shipping/weightBased.html", method=RequestMethod.POST)
+	@PostMapping("/admin/shipping/weightBased.html")
 	public String saveCustomWeightBasedShippingMethod(@ModelAttribute("configuration") CustomShippingQuotesConfiguration configuration, BindingResult result, Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 
 		model.addAttribute("success","success");
@@ -149,7 +149,7 @@ public class ShippingMethodsController {
 
 	}
 	
-	@RequestMapping(value="/admin/shipping/deleteShippingMethod.html", method=RequestMethod.POST)
+	@PostMapping("/admin/shipping/deleteShippingMethod.html")
 	public String deleteShippingMethod(@RequestParam("code") String code, Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 		
 		this.setMenu(model, request);

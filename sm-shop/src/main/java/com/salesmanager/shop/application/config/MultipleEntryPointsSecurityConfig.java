@@ -84,7 +84,7 @@ public class MultipleEntryPointsSecurityConfig {
 	@Order(1)
 	public static class CustomerConfigurationAdapter extends WebSecurityConfigurerAdapter {
 
-		@Bean("customerAuthenticationManager")
+		/*~~(Migrate manually based on https://spring.io/blog/2022/02/21/spring-security-without-the-websecurityconfigureradapter)~~>*/@Bean("customerAuthenticationManager")
 		@Override
 		public AuthenticationManager authenticationManagerBean() throws Exception {
 			return super.authenticationManagerBean();
@@ -99,18 +99,18 @@ public class MultipleEntryPointsSecurityConfig {
 		
 		@Override
 		public void configure(WebSecurity web) {
-			web.ignoring().antMatchers("/");
-			web.ignoring().antMatchers("/shop");
-			web.ignoring().antMatchers("/admin");
-			web.ignoring().antMatchers("/error");
-			web.ignoring().antMatchers("/resources/**");
-			web.ignoring().antMatchers("/static/**");
-			web.ignoring().antMatchers("/WEB-INF/**");
-			web.ignoring().antMatchers("/services/public/**");
+			web.ignoring().requestMatchers("/");
+			web.ignoring().requestMatchers("/shop");
+			web.ignoring().requestMatchers("/admin");
+			web.ignoring().requestMatchers("/error");
+			web.ignoring().requestMatchers("/resources/**");
+			web.ignoring().requestMatchers("/static/**");
+			web.ignoring().requestMatchers("/WEB-INF/**");
+			web.ignoring().requestMatchers("/services/public/**");
 		}
 
 
-		@Override
+		/*~~(Migrate manually based on https://spring.io/blog/2022/02/21/spring-security-without-the-websecurityconfigureradapter)~~>*/@Override
 		public void configure(AuthenticationManagerBuilder auth) throws Exception {
 			auth.userDetailsService(customerDetailsService);
 		}
@@ -118,31 +118,34 @@ public class MultipleEntryPointsSecurityConfig {
 		@Override
 		protected void configure(HttpSecurity http) throws Exception {
 			http
-			.antMatcher("/shop/**")
-			.csrf().disable()			
-			.authorizeRequests()
-					.antMatchers("/shop/").permitAll()
-					.antMatchers("/shop/**").permitAll()
-					.antMatchers("/shop/customer/logon*").permitAll()
-					.antMatchers("/shop/customer/registration*").permitAll()
-					.antMatchers("/shop/customer/logout*").permitAll()
-					.antMatchers("/shop/customer/customLogon*").permitAll()
-					.antMatchers("/shop/customer/denied*").permitAll()
-					.antMatchers("/shop/customer/**").hasRole("AUTH_CUSTOMER")
-					.anyRequest().authenticated()
-					.and()
-					.httpBasic()
-					.authenticationEntryPoint(shopAuthenticationEntryPoint())
-					.and()
-					.logout()
-					.logoutUrl("/shop/customer/logout")
-					.logoutSuccessUrl("/shop/")
-					.invalidateHttpSession(true)
-					.deleteCookies("JSESSIONID")
+					.logout(varlogout
+									/*__TEMPLATE_STOP__*/ -> logoutng.logoutUrl("/shop/customer/logout")
+											.logoutSuccessUrl("/shop/")
+											.invalidateHttpSession(true)
+											.deleteCookies("JSESSIONID")
 
-					.invalidateHttpSession(false)
-					.and()
-					.exceptionHandling().accessDeniedPage("/shop/");
+											.invalidateHttpSession(false))
+					.csrf(csrf -> csrf.disable())
+					.authorizeRequests(requests -> requests
+							.requestMatchers("/shop/").permitAll()
+							.requestMatchers("/shop/**").permitAll()
+							.requestMatchers("/shop/customer/logon*").permitAll()
+							.requestMatchers("/shop/customer/registration*").permitAll()
+							.requestMatchers("/shop/customer/logout*").permitAll()
+							.requestMatchers("/shop/customer/customLogon*").permitAll()
+							.requestMatchers("/shop/customer/denied*").permitAll()
+							.requestMatchers("/shop/customer/**").hasRole("AUTH_CUSTOMER")
+							.anyRequest().authenticated())
+					.httpBasic(basic -> basic
+							.authenticationEntryPoint(shopAuthenticationEntryPoint()))
+					.logout(logout -> logout
+							.logoutUrl("/shop/customer/logout")
+							.logoutSuccessUrl("/shop/")
+							.invalidateHttpSession(true)
+							.deleteCookies("JSESSIONID")
+
+							.invalidateHttpSession(false))
+					.exceptionHandling(handling -> handling.accessDeniedPage("/shop/"));
 
 		}
 
@@ -176,7 +179,7 @@ public class MultipleEntryPointsSecurityConfig {
 			super();
 		}
 
-		@Override
+		/*~~(Migrate manually based on https://spring.io/blog/2022/02/21/spring-security-without-the-websecurityconfigureradapter)~~>*/@Override
 		public void configure(AuthenticationManagerBuilder auth) throws Exception {
 			auth.userDetailsService(userDetailsService);
 		}
@@ -184,15 +187,13 @@ public class MultipleEntryPointsSecurityConfig {
 		@Override
 		protected void configure(HttpSecurity http) throws Exception {
 			http
-			.antMatcher("/services/**")
-			.csrf().disable()
-					.authorizeRequests()
-					.antMatchers("/services/public/**").permitAll()
-					.antMatchers("/services/private/**").hasRole("AUTH")
-					.anyRequest().authenticated()
-					.and().httpBasic().authenticationEntryPoint(servicesAuthenticationEntryPoint())
-					.and().formLogin()
-					.successHandler(servicesAuthenticationSuccessHandler);
+					.securityMatcher("/services/**")
+					.csrf(csrf -> csrf.disable())
+					.authorizeRequests(requests -> requests
+							.requestMatchers("/services/public/**").permitAll()
+							.requestMatchers("/services/private/**").hasRole("AUTH")
+							.anyRequest().authenticated()).httpBasic(basic -> basic.authenticationEntryPoint(servicesAuthenticationEntryPoint())).formLogin(login -> login
+					.successHandler(servicesAuthenticationSuccessHandler));
 
 		}
 
@@ -225,7 +226,7 @@ public class MultipleEntryPointsSecurityConfig {
 			super();
 		}
 
-		@Override
+		/*~~(Migrate manually based on https://spring.io/blog/2022/02/21/spring-security-without-the-websecurityconfigureradapter)~~>*/@Override
 		public void configure(AuthenticationManagerBuilder auth) throws Exception {
 			auth.userDetailsService(userDetailsService);
 		}
@@ -237,33 +238,30 @@ public class MultipleEntryPointsSecurityConfig {
 		@Override
 		protected void configure(HttpSecurity http) throws Exception {
 			http
-			.antMatcher("/admin/**")
-					.authorizeRequests()
-					.antMatchers("/admin/logon*").permitAll()
-					.antMatchers("/admin/resources/**").permitAll()
-					.antMatchers("/admin/layout/**").permitAll()
-					.antMatchers("/admin/denied*").permitAll()
-					.antMatchers("/admin/unauthorized*").permitAll()
-					.antMatchers("/admin/users/resetPassword*").permitAll()
-					.antMatchers("/admin/").hasRole("AUTH")
-					.antMatchers("/admin/**").hasRole("AUTH")
-					.antMatchers("/admin/**").hasRole("AUTH")
-					.antMatchers("/admin/users/resetPasswordSecurityQtn*").permitAll()
-					.anyRequest()
-					.authenticated()
-					.and()
-					.httpBasic()
-					.authenticationEntryPoint(adminAuthenticationEntryPoint())
-					.and()
-					.formLogin().usernameParameter("username").passwordParameter("password")
-					.loginPage("/admin/logon.html")
-					.loginProcessingUrl("/admin/performUserLogin")
-					.successHandler(userAuthenticationSuccessHandler)
-					.failureUrl("/admin/logon.html?login_error=true")
-					.and()
-					.csrf().disable()
-					.logout().logoutUrl("/admin/logout").logoutSuccessUrl("/admin/home.html")
-					.invalidateHttpSession(true).and().exceptionHandling().accessDeniedPage("/admin/denied.html");
+					.securityMatcher("/admin/**")
+					.authorizeRequests(requests -> requests
+							.requestMatchers("/admin/logon*").permitAll()
+							.requestMatchers("/admin/resources/**").permitAll()
+							.requestMatchers("/admin/layout/**").permitAll()
+							.requestMatchers("/admin/denied*").permitAll()
+							.requestMatchers("/admin/unauthorized*").permitAll()
+							.requestMatchers("/admin/users/resetPassword*").permitAll()
+							.requestMatchers("/admin/").hasRole("AUTH")
+							.requestMatchers("/admin/**").hasRole("AUTH")
+							.requestMatchers("/admin/**").hasRole("AUTH")
+							.requestMatchers("/admin/users/resetPasswordSecurityQtn*").permitAll()
+							.anyRequest()
+							.authenticated())
+					.httpBasic(basic -> basic
+							.authenticationEntryPoint(adminAuthenticationEntryPoint()))
+					.formLogin(login -> login.usernameParameter("username").passwordParameter("password")
+							.loginPage("/admin/logon.html")
+							.loginProcessingUrl("/admin/performUserLogin")
+							.successHandler(userAuthenticationSuccessHandler)
+							.failureUrl("/admin/logon.html?login_error=true"))
+					.csrf(csrf -> csrf.disable())
+					.logout(logout -> logout.logoutUrl("/admin/logout").logoutSuccessUrl("/admin/home.html")
+							.invalidateHttpSession(true)).exceptionHandling(handling -> handling.accessDeniedPage("/admin/denied.html"));
 			
 
 		}
@@ -293,7 +291,7 @@ public class MultipleEntryPointsSecurityConfig {
 		@Autowired
 		JWTAdminServicesImpl jwtUserDetailsService;
 
-		@Bean("jwtAdminAuthenticationManager")
+		/*~~(Migrate manually based on https://spring.io/blog/2022/02/21/spring-security-without-the-websecurityconfigureradapter)~~>*/@Bean("jwtAdminAuthenticationManager")
 		@Override
 		public AuthenticationManager authenticationManagerBean() throws Exception {
 			AuthenticationManager mgr = super.authenticationManagerBean();
@@ -306,7 +304,7 @@ public class MultipleEntryPointsSecurityConfig {
 			super();
 		}
 
-		@Override
+		/*~~(Migrate manually based on https://spring.io/blog/2022/02/21/spring-security-without-the-websecurityconfigureradapter)~~>*/@Override
 		public void configure(AuthenticationManagerBuilder auth) throws Exception {
 		       auth.userDetailsService(jwtUserDetailsService)
 	            .and()
@@ -315,7 +313,7 @@ public class MultipleEntryPointsSecurityConfig {
 		
 		@Override
 		public void configure(WebSecurity web) {
-			web.ignoring().antMatchers("/swagger-ui.html");
+			web.ignoring().requestMatchers("/swagger-ui.html");
 		}
 
 		
@@ -325,18 +323,16 @@ public class MultipleEntryPointsSecurityConfig {
 		@Override
 		protected void configure(HttpSecurity http) throws Exception {
 			http
-					.antMatcher(API_VERSION + "/private/**")
-					.authorizeRequests()
-					.antMatchers(API_VERSION + "/private/login*").permitAll()
-					.antMatchers(API_VERSION + "/private/refresh").permitAll()
-					.antMatchers(HttpMethod.OPTIONS, API_VERSION + "/private/**").permitAll()
-					.antMatchers(API_VERSION + "/private/**").hasRole("AUTH")
-					.anyRequest().authenticated()
-					.and()
-					.httpBasic().authenticationEntryPoint(apiAdminAuthenticationEntryPoint())
-					.and()
+					.securityMatcher(API_VERSION + "/private/**")
+					.authorizeRequests(requests -> requests
+							.requestMatchers(API_VERSION + "/private/login*").permitAll()
+							.requestMatchers(API_VERSION + "/private/refresh").permitAll()
+							.requestMatchers(HttpMethod.OPTIONS, API_VERSION + "/private/**").permitAll()
+							.requestMatchers(API_VERSION + "/private/**").hasRole("AUTH")
+							.anyRequest().authenticated())
+					.httpBasic(basic -> basic.authenticationEntryPoint(apiAdminAuthenticationEntryPoint()))
 					.addFilterAfter(authenticationTokenFilter, BasicAuthenticationFilter.class)
-					.csrf().disable();
+					.csrf(csrf -> csrf.disable());
 
 		}
 		
@@ -378,13 +374,13 @@ public class MultipleEntryPointsSecurityConfig {
 			super();
 		}
 		
-		@Bean("jwtCustomerAuthenticationManager")
+		/*~~(Migrate manually based on https://spring.io/blog/2022/02/21/spring-security-without-the-websecurityconfigureradapter)~~>*/@Bean("jwtCustomerAuthenticationManager")
 		@Override
 		public AuthenticationManager authenticationManagerBean() throws Exception {
 			return super.authenticationManagerBean();
 		}
 
-		@Override
+		/*~~(Migrate manually based on https://spring.io/blog/2022/02/21/spring-security-without-the-websecurityconfigureradapter)~~>*/@Override
 		public void configure(AuthenticationManagerBuilder auth) throws Exception {
 			auth.userDetailsService(jwtCustomerDetailsService);
 		}
@@ -392,18 +388,17 @@ public class MultipleEntryPointsSecurityConfig {
 		@Override
 		protected void configure(HttpSecurity http) throws Exception {
 			http
-			
-				.antMatcher(API_VERSION + "/auth/**")
-				.authorizeRequests()
-					.antMatchers(API_VERSION + "/auth/refresh").permitAll()
-					.antMatchers(API_VERSION + "/auth/login").permitAll()
-					.antMatchers(API_VERSION + "/auth/register").permitAll()
-					.antMatchers(HttpMethod.OPTIONS, API_VERSION + "/auth/**").permitAll()
-					.antMatchers(API_VERSION + "/auth/**")
-					.hasRole("AUTH_CUSTOMER").anyRequest().authenticated()
-					.and()
-					.httpBasic()
-					.authenticationEntryPoint(apiCustomerAuthenticationEntryPoint()).and().csrf().disable()
+
+					.securityMatcher(API_VERSION + "/auth/**")
+					.authorizeRequests(requests -> requests
+							.requestMatchers(API_VERSION + "/auth/refresh").permitAll()
+							.requestMatchers(API_VERSION + "/auth/login").permitAll()
+							.requestMatchers(API_VERSION + "/auth/register").permitAll()
+							.requestMatchers(HttpMethod.OPTIONS, API_VERSION + "/auth/**").permitAll()
+							.requestMatchers(API_VERSION + "/auth/**")
+							.hasRole("AUTH_CUSTOMER").anyRequest().authenticated())
+					.httpBasic(basic -> basic
+							.authenticationEntryPoint(apiCustomerAuthenticationEntryPoint())).csrf(csrf -> csrf.disable())
 					.addFilterAfter(authenticationTokenFilter, BasicAuthenticationFilter.class);
 
 		}

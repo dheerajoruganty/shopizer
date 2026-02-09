@@ -1,12 +1,14 @@
 package com.salesmanager.shop.admin.model.reference;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 public class Weight implements Serializable {
-	
+
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = -1006772612089740285L;
 	private String code;
 	private String name;

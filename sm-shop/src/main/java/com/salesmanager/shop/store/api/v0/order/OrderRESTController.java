@@ -32,10 +32,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 
 @Controller
 @RequestMapping("/services/private")
@@ -97,7 +97,7 @@ public class OrderRESTController {
 	 * @throws Exception
 	 * Use v1 methods
 	 */
-	@RequestMapping( value="/{store}/order", method=RequestMethod.POST)
+	@PostMapping("/{store}/order")
 	@ResponseStatus(HttpStatus.CREATED)
 	@ResponseBody
 	@Deprecated
@@ -164,7 +164,7 @@ public class OrderRESTController {
 	 * @return
 	 * @throws Exception
 	 */
-	@RequestMapping( value="/{store}/orders/", method=RequestMethod.GET)
+	@GetMapping("/{store}/orders/")
 	@ResponseStatus(HttpStatus.ACCEPTED)
 	@ResponseBody
 	public ReadableOrderList listOrders(@PathVariable final String store, HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -237,7 +237,7 @@ public class OrderRESTController {
 	 * @return
 	 * @throws Exception
 	 */
-	@RequestMapping( value="/{store}/orders/customer/{id}", method=RequestMethod.GET)
+	@GetMapping("/{store}/orders/customer/{id}")
 	@ResponseStatus(HttpStatus.ACCEPTED)
 	@ResponseBody
 	public ReadableOrderList listOrders(@PathVariable final String store, @PathVariable final Long id, HttpServletRequest request, HttpServletResponse response) throws Exception {

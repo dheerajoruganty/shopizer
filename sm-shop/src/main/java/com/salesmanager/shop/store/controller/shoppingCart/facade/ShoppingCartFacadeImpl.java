@@ -16,8 +16,8 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-import javax.inject.Inject;
-import javax.persistence.NoResultException;
+import jakarta.inject.Inject;
+import jakarta.persistence.NoResultException;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -367,7 +367,7 @@ public class ShoppingCartFacadeImpl
         for (Product p: products) {
             com.salesmanager.core.model.shoppingcart.ShoppingCartItem item = shoppingCartService.populateShoppingCartItem(p);
             Optional<PersistableShoppingCartItem> oShoppingCartItem = shoppingCartItems.stream().filter(i -> i.getProduct() == p.getId()).findFirst();
-            if(!oShoppingCartItem.isPresent()) {
+            if(oShoppingCartItem.isEmpty()) {
                 // Should never happen if not something is updated in realtime or user has item in local storage and add it long time after to cart!
                 LOG.warn("Missing shoppingCartItem for product " + p.getSku() + " ( " + p.getId() + " )");
                 continue;
@@ -836,8 +836,8 @@ public class ShoppingCartFacadeImpl
 		try {
 			return readableShoppingCart(cartModel,item,store,language);
 		} catch (Exception e) {
-			if(e instanceof ResourceNotFoundException) {
-				throw (ResourceNotFoundException)e;
+			if(e instanceof ResourceNotFoundException exception) {
+				throw exception;
 			} else {
 				throw new ServiceRuntimeException(e);
 			}

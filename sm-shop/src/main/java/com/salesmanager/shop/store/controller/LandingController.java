@@ -5,18 +5,17 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 
 import com.salesmanager.core.business.services.catalog.product.PricingService;
 import com.salesmanager.core.business.services.catalog.product.relationship.ProductRelationshipService;
@@ -39,7 +38,6 @@ import com.salesmanager.shop.populator.catalog.ReadableProductPopulator;
 import com.salesmanager.shop.utils.DateUtil;
 import com.salesmanager.shop.utils.ImageFilePath;
 import com.salesmanager.shop.utils.LabelUtils;
-
 
 
 @Controller
@@ -72,7 +70,7 @@ public class LandingController {
 	private static final Logger LOGGER = LoggerFactory.getLogger(LandingController.class);
 	private final static String HOME_LINK_CODE="HOME";
 	
-	@RequestMapping(value={Constants.SHOP_URI + "/home.html",Constants.SHOP_URI +"/", Constants.SHOP_URI}, method=RequestMethod.GET)
+	@GetMapping({Constants.SHOP_URI + "/home.html",Constants.SHOP_URI +"/", Constants.SHOP_URI})
 	public String displayLanding(Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 		
 		Language language = (Language)request.getAttribute(Constants.LANGUAGE);
@@ -146,17 +144,17 @@ public class LandingController {
 		return template.toString();
 	}
 	
-	@RequestMapping(value={Constants.SHOP_URI + "/stub.html"}, method=RequestMethod.GET)
+	@GetMapping({Constants.SHOP_URI + "/stub.html"})
 	public String displayHomeStub(Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 		return "index";
 	}
 	
-	@RequestMapping( value=Constants.SHOP_URI + "/{store}", method=RequestMethod.GET)
+	@GetMapping(Constants.SHOP_URI + "/{store}")
 	public String displayStoreLanding(@PathVariable final String store, HttpServletRequest request, HttpServletResponse response) {
 		
 		try {
-			
-			request.getSession().invalidate();
+
+			request.logout();
 			request.getSession().removeAttribute(Constants.MERCHANT_STORE);
 			
 			MerchantStore merchantStore = merchantService.getByCode(store);

@@ -2,16 +2,18 @@ package com.salesmanager.shop.admin.model.merchant;
 
 import com.salesmanager.core.model.reference.language.Language;
 
+import java.io.Serial;
 import java.io.Serializable;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 
 public class StoreLandingDescription implements Serializable {
-	
-	
+
+
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 	@NotEmpty
 	private String title;

@@ -1,10 +1,10 @@
 package com.salesmanager.shop.admin.controller.categories;
 
 import java.util.*;
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -17,9 +17,9 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import com.salesmanager.core.business.services.catalog.category.CategoryService;
@@ -34,7 +34,6 @@ import com.salesmanager.shop.admin.model.web.Menu;
 import com.salesmanager.shop.constants.Constants;
 import com.salesmanager.shop.utils.CategoryUtils;
 import com.salesmanager.shop.utils.LabelUtils;
-
 
 
 @Controller
@@ -55,14 +54,14 @@ public class CategoryController {
     LabelUtils messages;
 
     @PreAuthorize("hasRole('PRODUCTS')")
-    @RequestMapping(value="/admin/categories/editCategory.html", method=RequestMethod.GET)
+    @GetMapping("/admin/categories/editCategory.html")
     public String displayCategoryEdit(@RequestParam("id") long categoryId, Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
         return displayCategory(categoryId,model,request);
 
     }
 
     @PreAuthorize("hasRole('PRODUCTS')")
-    @RequestMapping(value="/admin/categories/createCategory.html", method=RequestMethod.GET)
+    @GetMapping("/admin/categories/createCategory.html")
     public String displayCategoryCreate(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
         return displayCategory(null,model,request);
 
@@ -78,7 +77,7 @@ public class CategoryController {
         Optional<Category> category;
         if(categoryId!=null && categoryId!=0) {//edit mode
             category =  Optional.ofNullable(categoryService.getById(categoryId, store.getId()));
-            if(!category.isPresent() || category.get().getMerchantStore().getId().intValue()!=store.getId().intValue()) {
+            if(category.isEmpty() || category.get().getMerchantStore().getId().intValue()!=store.getId().intValue()) {
                 return "catalogue-categories";
             }
         } else {
@@ -114,7 +113,7 @@ public class CategoryController {
 
 
     @PreAuthorize("hasRole('PRODUCTS')")
-    @RequestMapping(value="/admin/categories/save.html", method=RequestMethod.POST)
+    @PostMapping("/admin/categories/save.html")
     public String saveCategory(@Valid @ModelAttribute("category") com.salesmanager.shop.admin.model.catalog.Category category, BindingResult result, Model model, HttpServletRequest request) throws Exception {
 
         model.addAttribute("category",category);
@@ -126,7 +125,7 @@ public class CategoryController {
             //get from DB
             Optional<Category> currentCategory = Optional.ofNullable(categoryService.getById(category.getCategory().getId(), store.getId()));
 
-            if(!currentCategory.isPresent() || currentCategory.get().getMerchantStore().getId().intValue()!=store.getId().intValue()) {
+            if(currentCategory.isEmpty() || currentCategory.get().getMerchantStore().getId().intValue()!=store.getId().intValue()) {
                 return "catalogue-categories";
             }
         }
@@ -180,7 +179,7 @@ public class CategoryController {
 
     //category list
     @PreAuthorize("hasRole('PRODUCTS')")
-    @RequestMapping(value="/admin/categories/categories.html", method=RequestMethod.GET)
+    @GetMapping("/admin/categories/categories.html")
     public String displayCategories(Model model, HttpServletRequest request) throws Exception {
         setMenu(model,request);
         //does nothing, ajax subsequent request
@@ -189,7 +188,7 @@ public class CategoryController {
 
     @SuppressWarnings({ "unchecked"})
     @PreAuthorize("hasRole('PRODUCTS')")
-    @RequestMapping(value="/admin/categories/paging.html", method=RequestMethod.POST)
+    @PostMapping("/admin/categories/paging.html")
     public @ResponseBody ResponseEntity<String> pageCategories(HttpServletRequest request) {
         String categoryName = request.getParameter("name");
         String categoryCode = request.getParameter("code");
@@ -229,7 +228,7 @@ public class CategoryController {
     }
 
     @PreAuthorize("hasRole('PRODUCTS')")
-    @RequestMapping(value="/admin/categories/hierarchy.html", method=RequestMethod.GET)
+    @GetMapping("/admin/categories/hierarchy.html")
     public String displayCategoryHierarchy(Model model, HttpServletRequest request) throws Exception {
         setMenu(model,request);
         //get the list of categories
@@ -245,7 +244,7 @@ public class CategoryController {
     }
 
     @PreAuthorize("hasRole('PRODUCTS')")
-    @RequestMapping(value="/admin/categories/remove.html", method=RequestMethod.POST)
+    @PostMapping("/admin/categories/remove.html")
     public @ResponseBody ResponseEntity<String> deleteCategory(HttpServletRequest request, Locale locale) {
         String sid = request.getParameter("categoryId");
         MerchantStore store = (MerchantStore)request.getAttribute(Constants.ADMIN_STORE);
@@ -272,7 +271,7 @@ public class CategoryController {
     }
 
     @PreAuthorize("hasRole('PRODUCTS')")
-    @RequestMapping(value="/admin/categories/moveCategory.html", method=RequestMethod.POST)
+    @PostMapping("/admin/categories/moveCategory.html")
     public @ResponseBody ResponseEntity<String> moveCategory(HttpServletRequest request, Locale locale) {
         String parentid = request.getParameter("parentId");
         String childid = request.getParameter("childId");
@@ -309,7 +308,7 @@ public class CategoryController {
     }
 
     private boolean isValid(MerchantStore store, Optional<Category> child, Optional<Category> parent) {
-        return !child.isPresent()|| !parent.isPresent()|| !child.get().getMerchantStore().getId().equals(store.getId()) || !parent.get().getMerchantStore().getId().equals(store.getId());
+        return child.isEmpty()|| parent.isEmpty()|| !child.get().getMerchantStore().getId().equals(store.getId()) || !parent.get().getMerchantStore().getId().equals(store.getId());
     }
 
     private ResponseEntity<String> getResponseAjax(Locale locale, AjaxResponse resp, HttpHeaders httpHeaders) {
@@ -318,7 +317,7 @@ public class CategoryController {
     }
 
     @PreAuthorize("hasRole('PRODUCTS')")
-    @RequestMapping(value="/admin/categories/checkCategoryCode.html", method=RequestMethod.POST)
+    @PostMapping("/admin/categories/checkCategoryCode.html")
     public @ResponseBody ResponseEntity<String> checkCategoryCode(HttpServletRequest request) {
         String code = request.getParameter("code");
         String id = request.getParameter("id");

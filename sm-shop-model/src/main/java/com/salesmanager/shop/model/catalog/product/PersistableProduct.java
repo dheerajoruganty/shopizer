@@ -1,5 +1,6 @@
 package com.salesmanager.shop.model.catalog.product;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -7,12 +8,12 @@ import com.salesmanager.shop.model.catalog.category.Category;
 import com.salesmanager.shop.model.catalog.product.attribute.PersistableProductAttribute;
 
 
-
 public class PersistableProduct extends ProductEntity implements Serializable {
 
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private List<ProductDescription> descriptions = new ArrayList<ProductDescription>();
 	private List<PersistableProductAttribute> attributes;//persist attribute and save reference

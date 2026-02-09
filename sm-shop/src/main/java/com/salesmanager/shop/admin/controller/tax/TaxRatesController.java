@@ -26,15 +26,15 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.util.HashMap;
@@ -68,7 +68,7 @@ public class TaxRatesController {
 	private ZoneService zoneService;
 	
 	@PreAuthorize("hasRole('TAX')")
-	@RequestMapping(value={"/admin/tax/taxrates/list.html"}, method=RequestMethod.GET)
+	@GetMapping({"/admin/tax/taxrates/list.html"})
 	public String displayTaxRates(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		setMenu(model, request);
@@ -102,7 +102,7 @@ public class TaxRatesController {
 	
 	@SuppressWarnings("unchecked")
 	@PreAuthorize("hasRole('TAX')")
-	@RequestMapping(value = "/admin/tax/taxrates/page.html", method = RequestMethod.POST)
+	@PostMapping("/admin/tax/taxrates/page.html")
 	public @ResponseBody
 	ResponseEntity<String> pageTaxRates(HttpServletRequest request,
 			HttpServletResponse response) {
@@ -174,12 +174,12 @@ public class TaxRatesController {
 
 		String returnString = resp.toJSONString();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<String>(returnString,httpHeaders,HttpStatus.OK);
 	}
 	
 	@PreAuthorize("hasRole('TAX')")
-	@RequestMapping(value="/admin/tax/taxrates/save.html", method=RequestMethod.POST)
+	@PostMapping("/admin/tax/taxrates/save.html")
 	public String saveTaxRate(@Valid @ModelAttribute("taxRate") TaxRate taxRate, BindingResult result, Model model, HttpServletRequest request, Locale locale) throws Exception {
 		
 		setMenu(model, request);
@@ -214,7 +214,7 @@ public class TaxRatesController {
 	
 	
 	@PreAuthorize("hasRole('TAX')")
-	@RequestMapping(value="/admin/tax/taxrates/update.html", method=RequestMethod.POST)
+	@PostMapping("/admin/tax/taxrates/update.html")
 	public String updateTaxRate(@Valid @ModelAttribute("taxRate") TaxRate taxRate, BindingResult result, Model model, HttpServletRequest request, Locale locale) throws Exception {
 		
 		
@@ -323,7 +323,7 @@ public class TaxRatesController {
 	
 
 	@PreAuthorize("hasRole('TAX')")
-	@RequestMapping(value="/admin/tax/taxrates/remove.html", method=RequestMethod.POST)
+	@PostMapping("/admin/tax/taxrates/remove.html")
 	public @ResponseBody ResponseEntity<String> removeTaxRate(HttpServletRequest request, Locale locale) throws Exception {
 		
 		//do not remove super admin
@@ -332,7 +332,7 @@ public class TaxRatesController {
 
 		AjaxResponse resp = new AjaxResponse();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 
 		try {
 			
@@ -392,7 +392,7 @@ public class TaxRatesController {
 	}
 	
 	@PreAuthorize("hasRole('TAX')")
-	@RequestMapping(value="/admin/tax/taxrates/edit.html", method=RequestMethod.GET)
+	@GetMapping("/admin/tax/taxrates/edit.html")
 	public String editTaxRate(@ModelAttribute("id") String id, Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 		
 		setMenu(model,request);

@@ -48,19 +48,18 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import javax.inject.Inject;
-import javax.inject.Named;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.util.*;
 import java.util.regex.Pattern;
-
 
 
 @Controller
@@ -125,7 +124,7 @@ public class CustomerController {
 	 * @throws Exception
 	 */
 	@PreAuthorize("hasRole('CUSTOMER')")
-	@RequestMapping(value="/admin/customers/customer.html", method=RequestMethod.GET)
+	@GetMapping("/admin/customers/customer.html")
 	public String displayCustomer(Long id, Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 			
 		//display menu
@@ -240,7 +239,7 @@ public class CustomerController {
 	}
 	
 	@PreAuthorize("hasRole('CUSTOMER')")
-	@RequestMapping(value="/admin/customers/save.html", method=RequestMethod.POST)
+	@PostMapping("/admin/customers/save.html")
 	public String saveCustomer(@Valid @ModelAttribute("customer") Customer customer, BindingResult result, Model model, HttpServletRequest request, Locale locale) throws Exception{
 	
 		this.setMenu(model, request);
@@ -422,13 +421,13 @@ public class CustomerController {
 	 * @throws Exception
 	 */
 	@PreAuthorize("hasRole('CUSTOMER')")
-	@RequestMapping(value={"/admin/customers/attributes/save.html"}, method=RequestMethod.POST)
+	@PostMapping({"/admin/customers/attributes/save.html"})
 	public @ResponseBody ResponseEntity<String> saveCustomerAttributes(HttpServletRequest request, Locale locale) throws Exception {
 		
 
 		AjaxResponse resp = new AjaxResponse();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		
 		MerchantStore store = (MerchantStore)request.getAttribute(Constants.ADMIN_STORE);
 		
@@ -444,7 +443,7 @@ public class CustomerController {
 			String parameterName = (String)parameterNames.nextElement();
 			String parameterValue = request.getParameter(parameterName);
 			if(CUSTOMER_ID_PARAMETER.equals(parameterName)) {
-				customer = customerService.getById(new Long(parameterValue));
+				customer = customerService.getById(Long.valueOf(parameterValue));
 				break;
 			}
 		}
@@ -492,14 +491,14 @@ public class CustomerController {
 						String key = parameterKey[0];
 						String value = parameterKey[1];
 						//should be on
-						customerOption = customerOptionService.getById(new Long(key));
-						customerOptionValue = customerOptionValueService.getById(new Long(value));
+						customerOption = customerOptionService.getById(Long.valueOf(key));
+						customerOptionValue = customerOptionValueService.getById(Long.valueOf(value));
 						
 
 						
 					} else {
-						customerOption = customerOptionService.getById(new Long(parameterName));
-						customerOptionValue = customerOptionValueService.getById(new Long(parameterValue));
+						customerOption = customerOptionService.getById(Long.valueOf(parameterName));
+						customerOptionValue = customerOptionValueService.getById(Long.valueOf(parameterValue));
 
 					}
 					
@@ -564,7 +563,7 @@ public class CustomerController {
 	 * @return
 	 * @throws Exception
 	 */
-	@RequestMapping(value="/admin/customers/list.html", method=RequestMethod.GET)
+	@GetMapping("/admin/customers/list.html")
 	public String displayCustomers(Model model,HttpServletRequest request) throws Exception {
 		
 		
@@ -579,7 +578,7 @@ public class CustomerController {
 	
 	
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value="/admin/customers/page.html", method=RequestMethod.POST)
+	@PostMapping("/admin/customers/page.html")
 	public @ResponseBody
 	ResponseEntity<String>  pageCustomers(HttpServletRequest request,HttpServletResponse response) {
 
@@ -656,7 +655,7 @@ public class CustomerController {
 		
 		String returnString = resp.toJSONString();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<String>(returnString,httpHeaders,HttpStatus.OK);
 		
 	
@@ -664,7 +663,7 @@ public class CustomerController {
 	
 	
 	@PreAuthorize("hasRole('CUSTOMER')")
-	@RequestMapping(value="/admin/customers/resetPassword.html", method=RequestMethod.POST)
+	@PostMapping("/admin/customers/resetPassword.html")
 	public @ResponseBody
 	ResponseEntity<String> resetPassword(HttpServletRequest request,HttpServletResponse response) {
 		
@@ -673,7 +672,7 @@ public class CustomerController {
 		MerchantStore store = (MerchantStore)request.getAttribute(Constants.ADMIN_STORE);
 		AjaxResponse resp = new AjaxResponse();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		
 		
 		
@@ -717,7 +716,7 @@ public class CustomerController {
 	
 	
 	@PreAuthorize("hasRole('CUSTOMER')")
-	@RequestMapping(value="/admin/customers/setCredentials.html", method=RequestMethod.POST)
+	@PostMapping("/admin/customers/setCredentials.html")
 	public @ResponseBody
 	ResponseEntity<String> setCredentials(HttpServletRequest request,HttpServletResponse response) {
 		
@@ -728,7 +727,7 @@ public class CustomerController {
 		MerchantStore store = (MerchantStore)request.getAttribute(Constants.ADMIN_STORE);
 		AjaxResponse resp = new AjaxResponse();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		
 		
 		

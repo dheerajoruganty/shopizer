@@ -1,10 +1,13 @@
 package com.salesmanager.shop.admin.model.content;
 
+import java.io.Serial;
+
 public class ProductImages extends ContentFiles {
-	
+
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 7732719188032287938L;
 	private long productId;
 

@@ -1,9 +1,10 @@
 package com.salesmanager.shop.admin.model.catalog;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import com.salesmanager.core.model.catalog.category.CategoryDescription;
 
 /**
@@ -13,10 +14,11 @@ import com.salesmanager.core.model.catalog.category.CategoryDescription;
  */
 public class Category implements Serializable {
 
-  /**
-   * 
-   */
-  private static final long serialVersionUID = 1L;
+	/**
+	 
+	*/
+	@Serial
+	private static final long serialVersionUID = 1L;
   
   private com.salesmanager.core.model.catalog.category.Category category;
   

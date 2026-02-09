@@ -1,9 +1,9 @@
 package com.salesmanager.shop.store.api.v1.product;
-
+import io.swagger.v3.oas.annotations.*;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -16,14 +16,7 @@ import com.salesmanager.core.model.reference.language.Language;
 import com.salesmanager.shop.model.entity.EntityExists;
 import com.salesmanager.shop.store.controller.product.facade.ProductInventoryFacade;
 
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.SwaggerDefinition;
 import io.swagger.annotations.Tag;
-import springfox.documentation.annotations.ApiIgnore;
-
 
 
 /**
@@ -36,10 +29,12 @@ import springfox.documentation.annotations.ApiIgnore;
  */
 @Controller
 @RequestMapping("/api/v1")
-@Api(tags = {"Product instances api"})
-@SwaggerDefinition(tags = {
-    @Tag(name = "Product instances resource", description = "Manage inventory for a given product")
-})
+@OpenAPIDefinition(
+		tags = {
+				@Tag(name = "Product instances resource", description = "Manage inventory for a given product")
+		}
+)
+@io.swagger.v3.oas.annotations.tags.Tag(name = "Product instances api")
 public class ProductInstanceApi {
   
   @Autowired
@@ -49,14 +44,14 @@ public class ProductInstanceApi {
   
   
 	@GetMapping(value = { "/private/product/instance" }, produces = MediaType.APPLICATION_JSON_VALUE)
-	@ApiImplicitParams({ 
-		@ApiImplicitParam(name = "store", dataType = "string", defaultValue = "DEFAULT"),
-			@ApiImplicitParam(name = "lang", dataType = "string", defaultValue = "en") })
-	@ApiOperation(httpMethod = "GET", value = "Check if option set code already exists", notes = "", response = EntityExists.class)
+	@Parameters({
+			@Parameter(name = "store", schema = @Schema(defaultValue = "DEFAULT")),
+			@Parameter(name = "lang", schema = @Schema(defaultValue = "en")) })
+	@Operation(method = "GET", summary = "Check if option set code already exists", description = "")
 	public ResponseEntity<EntityExists> exists(
 			@RequestParam(value = "code") String code,
-			@ApiIgnore MerchantStore merchantStore, 
-			@ApiIgnore Language language) {
+			@Hidden MerchantStore merchantStore, 
+			@Hidden Language language) {
 
 		//boolean isOptionExist = productVariationFacade.exists(code, merchantStore);
 		//return new ResponseEntity<EntityExists>(new EntityExists(isOptionExist), HttpStatus.OK);

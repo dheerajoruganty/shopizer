@@ -1,7 +1,7 @@
 package com.salesmanager.shop.store.api.v2.product;
 
-import javax.inject.Inject;
-
+import jakarta.inject.Inject;
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -13,8 +13,6 @@ import com.salesmanager.core.business.services.catalog.product.ProductService;
 import com.salesmanager.shop.store.controller.product.facade.ProductFacade;
 import com.salesmanager.shop.utils.ImageFilePath;
 
-import io.swagger.annotations.Api;
-import io.swagger.annotations.SwaggerDefinition;
 import io.swagger.annotations.Tag;
 
 /**
@@ -24,10 +22,12 @@ import io.swagger.annotations.Tag;
  */
 @Controller("ProductApiV2")
 @RequestMapping("/api/v2")
-@Api(tags = {"Product definition api"})
-@SwaggerDefinition(tags = {
-    @Tag(name = "Product definition resource", description = "View product, Add product, edit product and delete product")
-})
+@OpenAPIDefinition(
+		tags = {
+				@Tag(name = "Product definition resource", description = "View product, Add product, edit product and delete product")
+		}
+)
+@io.swagger.v3.oas.annotations.tags.Tag(name = "Product definition api")
 public class
 ProductApi {
 

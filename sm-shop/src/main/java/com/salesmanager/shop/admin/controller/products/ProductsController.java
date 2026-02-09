@@ -25,13 +25,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.*;
 
 @Controller
@@ -49,7 +49,7 @@ public class ProductsController {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ProductsController.class);
 	
 	@PreAuthorize("hasRole('PRODUCTS')")
-	@RequestMapping(value="/admin/products/products.html", method=RequestMethod.GET)
+	@GetMapping("/admin/products/products.html")
 	public String displayProducts(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		
@@ -72,7 +72,7 @@ public class ProductsController {
 	
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	@PreAuthorize("hasRole('PRODUCTS')")
-	@RequestMapping(value="/admin/products/paging.html", method=RequestMethod.POST)
+	@PostMapping("/admin/products/paging.html")
 	public @ResponseBody ResponseEntity<String> pageProducts(HttpServletRequest request, HttpServletResponse response) {
 		
 		//TODO what if ROOT
@@ -156,9 +156,9 @@ public class ProductsController {
 			
 			if(!StringUtils.isBlank(available)) {
 				if(available.equals("true")) {
-					criteria.setAvailable(new Boolean(true));
+					criteria.setAvailable(Boolean.valueOf(true));
 				} else {
-					criteria.setAvailable(new Boolean(false));
+					criteria.setAvailable(Boolean.valueOf(false));
 				}
 			}
 			
@@ -202,7 +202,7 @@ public class ProductsController {
 	}
 	
 	@PreAuthorize("hasRole('PRODUCTS')")
-	@RequestMapping(value="/admin/products/remove.html", method=RequestMethod.POST)
+	@PostMapping("/admin/products/remove.html")
 	public @ResponseBody ResponseEntity<String> deleteProduct(HttpServletRequest request, HttpServletResponse response, Locale locale) {
 		String sid = request.getParameter("productId");
 
@@ -238,7 +238,7 @@ public class ProductsController {
 		
 		String returnString = resp.toJSONString();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<String>(returnString,httpHeaders,HttpStatus.OK);
 	}
 	

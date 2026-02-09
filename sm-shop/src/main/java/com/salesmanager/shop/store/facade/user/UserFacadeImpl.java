@@ -10,7 +10,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.commons.lang3.StringUtils;
 import org.jsoup.helper.Validate;
@@ -799,7 +799,7 @@ public class UserFacadeImpl implements UserFacade {
 			// request
 			String customerResetLink = new StringBuilder().append(baseUrl)
 					.append(Constants.SLASH)
-					.append(String.format(resetUserLink, store.getCode(), token)).toString();
+					.append(resetUserLink.formatted(store.getCode(), token)).toString();
 
 			resetPasswordRequest(user, customerResetLink, store, lamguageService.toLocale(language, store));
 

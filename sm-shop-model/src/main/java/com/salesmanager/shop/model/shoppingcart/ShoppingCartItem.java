@@ -1,5 +1,6 @@
 package com.salesmanager.shop.model.shoppingcart;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
@@ -8,10 +9,11 @@ import com.salesmanager.shop.model.entity.ShopEntity;
 
 
 public class ShoppingCartItem extends ShopEntity implements Serializable {
-	
+
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private String name;
 	private String price;

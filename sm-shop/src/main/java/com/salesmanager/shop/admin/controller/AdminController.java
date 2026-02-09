@@ -3,15 +3,14 @@ package com.salesmanager.shop.admin.controller;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.GetMapping;
 
 import com.salesmanager.core.business.services.reference.country.CountryService;
 import com.salesmanager.core.business.services.user.UserService;
@@ -20,7 +19,6 @@ import com.salesmanager.core.model.reference.country.Country;
 import com.salesmanager.core.model.reference.language.Language;
 import com.salesmanager.core.model.user.User;
 import com.salesmanager.shop.constants.Constants;
-
 
 
 @Controller
@@ -33,7 +31,7 @@ public class AdminController {
 	UserService userService;
 	
 	@PreAuthorize("hasRole('AUTH')")
-	@RequestMapping(value={"/admin/home.html","/admin/"}, method=RequestMethod.GET)
+	@GetMapping({"/admin/home.html","/admin/"})
 	public String displayDashboard(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		Language language = (Language)request.getAttribute("LANGUAGE");
 		
@@ -66,7 +64,7 @@ public class AdminController {
 		return ControllerConstants.Tiles.adminDashboard;
 	}
 	
-	@RequestMapping( value=Constants.ADMIN_URI , method=RequestMethod.GET)
+	@GetMapping(Constants.ADMIN_URI)
 	public String displayStoreLanding(HttpServletRequest request, HttpServletResponse response) {
 
 		return "redirect:" + Constants.ADMIN_URI + Constants.SLASH;

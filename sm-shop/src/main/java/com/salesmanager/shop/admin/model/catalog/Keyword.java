@@ -1,7 +1,8 @@
 package com.salesmanager.shop.admin.model.catalog;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -10,10 +11,11 @@ import java.io.Serializable;
  *
  */
 public class Keyword implements Serializable {
-	
+
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private long productId;
 	private String languageCode;

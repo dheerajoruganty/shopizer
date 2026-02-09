@@ -1,15 +1,17 @@
 package com.salesmanager.shop.model.catalog.product.inventory;
 
+import java.io.Serial;
 import java.util.List;
 import com.salesmanager.shop.model.catalog.product.ReadableProductPrice;
 import com.salesmanager.shop.model.store.ReadableMerchantStore;
 
 public class ReadableInventory extends InventoryEntity {
 
-  /**
-   * 
-   */
-  private static final long serialVersionUID = 1L;
+	/**
+	 
+	*/
+	@Serial
+	private static final long serialVersionUID = 1L;
   private String creationDate;
   
   private ReadableMerchantStore store;

@@ -4,18 +4,21 @@ import com.salesmanager.core.model.common.Billing;
 import com.salesmanager.core.model.common.Delivery;
 import com.salesmanager.core.model.order.orderstatus.OrderStatus;
 
-import javax.persistence.Embedded;
+import jakarta.persistence.Embedded;
+
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.List;
 
 
 public class Order implements Serializable {
-	
+
 
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private Long Id;
 	private String orderHistoryComment = "";

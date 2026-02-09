@@ -6,12 +6,11 @@ import com.salesmanager.core.model.user.GroupType;
 import com.salesmanager.shop.admin.model.web.Menu;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.GetMapping;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,7 +21,7 @@ public class SecurityController {
 	@Inject
 	GroupService groupService;
 
-	@RequestMapping(value="/admin/user/permissions.html", method=RequestMethod.GET)
+	@GetMapping("/admin/user/permissions.html")
 	public String displayPermissions(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		setMenu(model,request);
@@ -32,7 +31,7 @@ public class SecurityController {
 	}
 	
 	
-	@RequestMapping(value="/admin/user/groups.html", method=RequestMethod.GET)
+	@GetMapping("/admin/user/groups.html")
 	public String displayGroups(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		setMenu(model,request);

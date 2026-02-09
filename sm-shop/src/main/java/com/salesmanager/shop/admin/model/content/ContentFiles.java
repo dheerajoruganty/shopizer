@@ -3,10 +3,12 @@
  */
 package com.salesmanager.shop.admin.model.content;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
+
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 
@@ -23,8 +25,8 @@ import java.util.List;
  */
 public class ContentFiles implements Serializable
 {
-    
-    private static final long serialVersionUID = 1L;
+	@Serial
+	private static final long serialVersionUID = 1L;
     
     
     private List<MultipartFile> file;

@@ -9,10 +9,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -27,9 +27,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.salesmanager.core.business.modules.email.Email;
@@ -98,7 +98,7 @@ public class MerchantStoreController {
 	private final static String NEW_STORE_TMPL = "email_template_new_store.ftl";
 
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value = "/admin/store/list.html", method = RequestMethod.GET)
+	@GetMapping("/admin/store/list.html")
 	public String displayStores(Model model, HttpServletRequest request, HttpServletResponse response, Locale locale)
 			throws Exception {
 
@@ -107,7 +107,7 @@ public class MerchantStoreController {
 	}
 
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value = "/admin/store/paging.html", method = RequestMethod.POST)
+	@PostMapping("/admin/store/paging.html")
 	public @ResponseBody ResponseEntity<String> pageStores(HttpServletRequest request, HttpServletResponse response) {
 
 		AjaxResponse resp = new AjaxResponse();
@@ -139,12 +139,12 @@ public class MerchantStoreController {
 		String returnString = resp.toJSONString();
 
 		final HttpHeaders httpHeaders = new HttpHeaders();
-		httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<String>(returnString, httpHeaders, HttpStatus.OK);
 	}
 
 	@PreAuthorize("hasRole('STORE')")
-	@RequestMapping(value = "/admin/store/storeCreate.html", method = RequestMethod.GET)
+	@GetMapping("/admin/store/storeCreate.html")
 	public String displayMerchantStoreCreate(Model model, HttpServletRequest request, HttpServletResponse response,
 			Locale locale) throws Exception {
 
@@ -164,7 +164,7 @@ public class MerchantStoreController {
 	}
 
 	@PreAuthorize("hasRole('STORE')")
-	@RequestMapping(value = "/admin/store/store.html", method = RequestMethod.GET)
+	@GetMapping("/admin/store/store.html")
 	public String displayMerchantStore(Model model, HttpServletRequest request, HttpServletResponse response,
 			Locale locale) throws Exception {
 
@@ -174,7 +174,7 @@ public class MerchantStoreController {
 	}
 
 	@PreAuthorize("hasRole('STORE')")
-	@RequestMapping(value = "/admin/store/editStore.html", method = RequestMethod.GET)
+	@GetMapping("/admin/store/editStore.html")
 	public String displayMerchantStore(@ModelAttribute("id") Integer id, Model model, HttpServletRequest request,
 			HttpServletResponse response, Locale locale) throws Exception {
 
@@ -231,7 +231,7 @@ public class MerchantStoreController {
 	}
 
 	@PreAuthorize("hasRole('STORE')")
-	@RequestMapping(value = "/admin/store/save.html", method = RequestMethod.POST)
+	@PostMapping("/admin/store/save.html")
 	public String saveMerchantStore(@Valid @ModelAttribute("store") MerchantStore store, BindingResult result,
 			Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 
@@ -379,7 +379,7 @@ public class MerchantStoreController {
 	}
 
 	@PreAuthorize("hasRole('AUTH')")
-	@RequestMapping(value = "/admin/store/checkStoreCode.html", method = RequestMethod.POST)
+	@PostMapping("/admin/store/checkStoreCode.html")
 	public @ResponseBody ResponseEntity<String> checkStoreCode(HttpServletRequest request, HttpServletResponse response,
 			Locale locale) {
 		String code = request.getParameter("code");
@@ -387,7 +387,7 @@ public class MerchantStoreController {
 		AjaxResponse resp = new AjaxResponse();
 
 		final HttpHeaders httpHeaders = new HttpHeaders();
-		httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 
 		try {
 
@@ -417,7 +417,7 @@ public class MerchantStoreController {
 	}
 
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value = "/admin/store/remove.html", method = RequestMethod.POST)
+	@PostMapping("/admin/store/remove.html")
 	public @ResponseBody ResponseEntity<String> removeMerchantStore(HttpServletRequest request, Locale locale)
 			throws Exception {
 
@@ -425,7 +425,7 @@ public class MerchantStoreController {
 
 		AjaxResponse resp = new AjaxResponse();
 		final HttpHeaders httpHeaders = new HttpHeaders();
-		httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 
 		try {
 

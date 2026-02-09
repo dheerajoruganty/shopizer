@@ -14,14 +14,14 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.*;
 
 @Controller
@@ -35,7 +35,7 @@ public class PaymentsController {
 	LabelUtils messages;
 
 	
-	@RequestMapping(value="/admin/payments/paymentMethods.html", method=RequestMethod.GET)
+	@GetMapping("/admin/payments/paymentMethods.html")
 	public String getPaymentMethods(Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 
 		
@@ -60,7 +60,7 @@ public class PaymentsController {
 	}
 	
 	@PreAuthorize("hasRole('PAYMENT')")
-	@RequestMapping(value="/admin/payments/paymentMethod.html", method=RequestMethod.GET)
+	@GetMapping("/admin/payments/paymentMethod.html")
 	public String displayPaymentMethod(@RequestParam("code") String code, Model model, HttpServletRequest request, HttpServletResponse response) throws Exception {
 
 
@@ -95,7 +95,7 @@ public class PaymentsController {
 	}
 	
 	@PreAuthorize("hasRole('PAYMENT')")
-	@RequestMapping(value="/admin/payments/savePaymentMethod.html", method=RequestMethod.POST)
+	@PostMapping("/admin/payments/savePaymentMethod.html")
 	public String savePaymentMethod(@ModelAttribute("configuration") IntegrationConfiguration configuration, BindingResult result, Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 
 
@@ -114,10 +114,10 @@ public class PaymentsController {
 		try {
 			paymentService.savePaymentModuleConfiguration(configuration, store);
 		} catch (Exception e) {
-			if(e instanceof com.salesmanager.core.business.modules.integration.IntegrationException) {
-				if(((IntegrationException)e).getErrorCode()==IntegrationException.ERROR_VALIDATION_SAVE) {
+			if(e instanceof IntegrationException exception) {
+				if(exception.getErrorCode()==IntegrationException.ERROR_VALIDATION_SAVE) {
 					
-					List<String> errorCodes = ((IntegrationException)e).getErrorFields();
+					List<String> errorCodes = exception.getErrorFields();
 					for(String errorCode : errorCodes) {
 						model.addAttribute(errorCode,messages.getMessage("message.fielderror", locale));
 					}
@@ -137,7 +137,7 @@ public class PaymentsController {
 		
 	}
 	
-	@RequestMapping(value="/admin/payments/deletePaymentMethod.html", method=RequestMethod.POST)
+	@PostMapping("/admin/payments/deletePaymentMethod.html")
 	public String deletePaymentMethod(@RequestParam("code") String code, Model model, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 		
 		this.setMenu(model, request);

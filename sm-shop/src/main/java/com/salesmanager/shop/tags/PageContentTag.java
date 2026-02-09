@@ -1,7 +1,9 @@
 package com.salesmanager.shop.tags;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
+import java.io.Serial;
+
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,12 +20,12 @@ import com.salesmanager.shop.constants.Constants;
 
 
 public class PageContentTag extends RequestContextAwareTag  {
-	
-	
+
 
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(PageContentTag.class);

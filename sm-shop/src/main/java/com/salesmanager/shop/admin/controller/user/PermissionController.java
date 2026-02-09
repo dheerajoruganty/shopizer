@@ -16,13 +16,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,7 +51,7 @@ public class PermissionController {
 
 
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value = "/admin/permissions/permissions.html", method = RequestMethod.GET)
+	@GetMapping("/admin/permissions/permissions.html")
 	public String displayPermissions(Model model, HttpServletRequest request,
 			HttpServletResponse response) throws Exception {
 
@@ -63,7 +63,7 @@ public class PermissionController {
 
 	@SuppressWarnings("unchecked")
 	@PreAuthorize("hasRole('ADMIN')")
-	@RequestMapping(value = "/admin/permissions/paging.html", method = RequestMethod.POST)
+	@PostMapping("/admin/permissions/paging.html")
 	public @ResponseBody
 	ResponseEntity<String> pagePermissions(HttpServletRequest request,
 			HttpServletResponse response) {
@@ -95,7 +95,7 @@ public class PermissionController {
 
 		String returnString = resp.toJSONString();
 		final HttpHeaders httpHeaders= new HttpHeaders();
-	    httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+	    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<String>(returnString,httpHeaders,HttpStatus.OK);
 	}
 

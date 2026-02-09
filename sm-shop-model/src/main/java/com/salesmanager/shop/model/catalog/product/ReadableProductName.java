@@ -1,10 +1,13 @@
 package com.salesmanager.shop.model.catalog.product;
 
+import java.io.Serial;
+
 public class ReadableProductName extends ProductEntity {
 
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 	
 	private String name;

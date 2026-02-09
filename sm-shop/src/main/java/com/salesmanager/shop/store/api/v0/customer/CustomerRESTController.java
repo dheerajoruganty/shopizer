@@ -37,10 +37,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -98,7 +98,7 @@ public class CustomerRESTController {
 	/**
 	 * Returns a single customer for a given MerchantStore
 	 */
-	@RequestMapping( value="/private/{store}/customer/{id}", method=RequestMethod.GET)
+	@GetMapping("/private/{store}/customer/{id}")
 	@ResponseBody
 	public ReadableCustomer getCustomer(@PathVariable final String store, @PathVariable Long id, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		MerchantStore merchantStore = (MerchantStore)request.getAttribute(Constants.MERCHANT_STORE);
@@ -142,7 +142,7 @@ public class CustomerRESTController {
 	 * @return
 	 * @throws Exception
 	 */
-	@RequestMapping( value="/private/{store}/customer/optionValue", method=RequestMethod.POST)
+	@PostMapping("/private/{store}/customer/optionValue")
 	@ResponseStatus(HttpStatus.CREATED)
 	@ResponseBody
 	public PersistableCustomerOptionValue createCustomerOptionValue(@PathVariable final String store, @Valid @RequestBody PersistableCustomerOptionValue optionValue, HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -198,7 +198,7 @@ public class CustomerRESTController {
 	 * @return
 	 * @throws Exception
 	 */
-	@RequestMapping( value="/private/{store}/customer/option", method=RequestMethod.POST)
+	@PostMapping("/private/{store}/customer/option")
 	@ResponseStatus(HttpStatus.CREATED)
 	@ResponseBody
 	public PersistableCustomerOption createCustomerOption(@PathVariable final String store, @Valid @RequestBody PersistableCustomerOption option, HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -249,7 +249,7 @@ public class CustomerRESTController {
 	/**
 	 * Returns all customers for a given MerchantStore
 	 */
-	@RequestMapping( value="/private/{store}/customer", method=RequestMethod.GET)
+	@GetMapping("/private/{store}/customer")
 	@ResponseBody
 	public List<ReadableCustomer> getCustomers(@PathVariable final String store, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		MerchantStore merchantStore = (MerchantStore)request.getAttribute(Constants.MERCHANT_STORE);
@@ -288,7 +288,7 @@ public class CustomerRESTController {
 	/**
 	 * Deletes a customer for a given MerchantStore
 	 */
-	@RequestMapping( value="/private/{store}/customer/{id}", method=RequestMethod.DELETE)
+	@DeleteMapping("/private/{store}/customer/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void deleteCustomer(@PathVariable final String store, @PathVariable Long id, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
@@ -328,7 +328,7 @@ public class CustomerRESTController {
 	/**
 	 * Create new customer for a given MerchantStore
 	 */
-	@RequestMapping( value="/private/{store}/customer", method=RequestMethod.POST)
+	@PostMapping("/private/{store}/customer")
 	@ResponseStatus(HttpStatus.CREATED)
 	@ResponseBody
 	@Deprecated

@@ -1,12 +1,14 @@
 package com.salesmanager.shop.admin.model.orders;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 public class Refund implements Serializable {
-	
+
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = 2392736671094915447L;
 	private Long orderId;
 	private String amount;

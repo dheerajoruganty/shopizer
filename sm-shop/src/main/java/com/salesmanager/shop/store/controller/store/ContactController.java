@@ -2,9 +2,9 @@ package com.salesmanager.shop.store.controller.store;
 
 import java.util.Locale;
 
-import javax.inject.Inject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -15,8 +15,8 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import com.salesmanager.core.business.services.content.ContentService;
 import com.salesmanager.core.business.utils.ajax.AjaxResponse;
@@ -109,7 +109,7 @@ public class ContactController extends AbstractController {
 	}
 
 	
-	@RequestMapping(value={"/shop/store/{storeCode}/contact"}, method=RequestMethod.POST)
+	@PostMapping({"/shop/store/{storeCode}/contact"})
 	public @ResponseBody String sendEmail(@ModelAttribute(value="contact") ContactForm contact, BindingResult bindingResult, HttpServletRequest request, HttpServletResponse response, Locale locale) throws Exception {
 
 		AjaxResponse ajaxResponse = new AjaxResponse();

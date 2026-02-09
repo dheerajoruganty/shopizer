@@ -1,13 +1,15 @@
 package com.salesmanager.shop.admin.model.reference;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 public class Size implements Serializable {
-	
-	
+
+
 	/**
 	 * 
 	 */
+	@Serial
 	private static final long serialVersionUID = -4737272153685816396L;
 	private String code;
 	private String name;
